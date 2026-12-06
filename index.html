@@ -27,8 +27,8 @@ p{margin:0}a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(64px,9vw,128px) max(5vw,16px)}
 .lead{color:var(--mid);max-width:600px;margin-top:18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border:1px solid var(--bone);background:var(--bone);color:var(--black);text-decoration:none;font:400 15px Kreadon,sans-serif;cursor:pointer;transition:background .25s,color .25s}
-.btn:hover{background:transparent;color:var(--bone)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border:1px solid var(--light);background:var(--light);color:var(--black);text-decoration:none;font:400 15px Kreadon,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:var(--light)}
 .btn.ghost{background:transparent;color:var(--light);border-color:rgba(237,237,237,.4)}.btn.ghost:hover{border-color:var(--light);background:var(--light);color:var(--black)}
 .lbl{font-size:13px;color:var(--mid);letter-spacing:.02em}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
@@ -184,14 +184,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </section>
 
 <style>
-.svc{background:var(--bone);color:var(--boneink)}.svc .lead{color:#5d5547}
-.svc .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(28,25,20,.18);border:1px solid rgba(28,25,20,.18);margin-top:48px}
-.card{background:var(--bone);padding:34px 28px 36px;display:flex;flex-direction:column;gap:14px;min-height:270px;transition:background .3s}
-.card:hover{background:var(--bone2)}
-.card svg{width:44px;height:44px;stroke:var(--boneink);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.svc .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.card{background:var(--deep);padding:34px 28px 36px;display:flex;flex-direction:column;gap:14px;min-height:270px;transition:background .3s}
+.card:hover{background:#141414}
+.card svg{width:44px;height:44px;stroke:var(--bone);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .card h3{font-size:28px;margin-top:8px}
-.card p{font-size:15px;color:#5d5547}
-.card .from{margin-top:auto;font:500 20px "Medeo Sans",Kreadon,sans-serif;white-space:nowrap;color:var(--boneink)}
+.card p{font-size:15px;color:#a3a7aa}
+.card h3{color:var(--bone)}
+.card .from{margin-top:auto;font:500 20px "Medeo Sans",Kreadon,sans-serif;white-space:nowrap;color:var(--light)}
 @media(max-width:900px){.svc .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.svc .grid{grid-template-columns:1fr}.card{min-height:0}}
 </style>
@@ -206,7 +206,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <style>
 .pass{background:var(--black)}
 .pass .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
-.pcard{background:var(--bone2);color:var(--black);padding:30px 32px;font-size:15px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);transform:rotate(-1.2deg)}
+.pcard{background:#f3f2ef;color:var(--black);padding:30px 32px;font-size:15px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);transform:rotate(-1.2deg)}
 .pcard .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(21,21,21,.15);padding-bottom:16px;margin-bottom:6px;gap:12px}
 .pcard .hd img{height:16px}.pcard .hd span{font-size:13px;color:#777}
 .pcard dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr)}
@@ -250,7 +250,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <style>
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-top:40px;padding-bottom:6px;scrollbar-width:thin}
 .tab{flex:none;min-height:44px;padding:0 18px;background:transparent;border:1px solid var(--line);color:#c9cbcd;font:400 15px Kreadon,sans-serif;cursor:pointer}
-.tab[aria-selected=true]{background:var(--bone);color:var(--boneink);border-color:var(--bone)}
+.tab[aria-selected=true]{background:var(--light);color:var(--black);border-color:var(--light)}
 .ptable{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px}
 .ptable td{padding:17px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
 .ptable td:last-child{text-align:right;white-space:nowrap;color:var(--bone);font:400 24px "Medeo Sans",Kreadon,sans-serif;padding-left:24px}
@@ -267,13 +267,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </section>
 
 <style>
-.qa{background:var(--bone);color:var(--boneink)}
-.qa .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid rgba(28,25,20,.2)}
-.q{padding:28px 24px 8px 0}.q+.q{padding-left:24px;border-left:1px solid rgba(28,25,20,.2)}
-.q b{display:block;color:var(--boneink);font:400 26px/1.15 "Medeo Sans",Kreadon,sans-serif}
-.q span{display:block;margin-top:10px;font-size:15px;color:#5d5547}
+.qa{background:var(--black)}
+.qa .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--line)}
+.q{padding:28px 24px 8px 0}.q+.q{padding-left:24px;border-left:1px solid var(--line)}
+.q b{display:block;color:var(--bone);font:400 26px/1.15 "Medeo Sans",Kreadon,sans-serif}
+.q span{display:block;margin-top:10px;font-size:15px;color:#a3a7aa}
 @media(max-width:900px){.qa .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.q:nth-child(3){border-left:0;padding-left:0}}
-@media(max-width:520px){.qa .wrap{grid-template-columns:1fr}.q,.q+.q{border-left:0;padding-left:0;border-bottom:1px solid rgba(28,25,20,.2);padding-bottom:24px}}
+@media(max-width:520px){.qa .wrap{grid-template-columns:1fr}.q,.q+.q{border-left:0;padding-left:0;border-bottom:1px solid var(--line);padding-bottom:24px}}
 </style>
 <section class="band qa" id="quality">
   <div class="wrap" style="display:block;margin-top:0;border:0"><h2>Контроль качества и гарантии</h2></div>
@@ -296,7 +296,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .form input:focus,.form select:focus,.form textarea:focus{border-bottom-color:var(--ice);outline:none}
 .form .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:12px}
 .form .hint{font-size:14px;color:var(--mid)}
-.offer{margin-top:32px;padding:24px;border:1px solid rgba(216,205,182,.4)}
+.offer{margin-top:32px;padding:24px;border:1px solid var(--line)}
 .offer b{color:var(--bone);font:400 24px "Medeo Sans",Kreadon,sans-serif;display:block}
 .offer p{font-size:15px;color:#a3a7aa;margin-top:8px}
 @media(max-width:860px){.order .wrap{grid-template-columns:1fr}}
