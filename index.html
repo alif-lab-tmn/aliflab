@@ -5,283 +5,298 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ALIF LAB — зуботехническая лаборатория</title>
 <meta name="description" content="Цифровая зуботехническая лаборатория полного цикла в Тюмени. CAD/CAM, цирконий, e.max. Срок 48–72 часа, паспорт изделия в каждом заказе.">
-<link rel="preload" href="fonts/ralewe-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/kreadon-light.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* VOICE: эксперт-наставник — деловой, спокойный, инженерный; факты → сроки → ответственность.
-   IDEA: технический чертёж и паспорт изделия — сайт ведёт себя как документация к коронке.
-   PICTURE: линейный чертёж коронки с размерными линиями и допусками, 1.5px, как фирменная графика.
-   COLOUR and TYPE: антрацит #151515, графит #2F2F2F, светлый #EDEDED; ZT Neue Ralewe (антиква) + Kreadon (гротеск), фирменные шрифты.
-   LAYOUT: чередование тёмных и светлых полос во всю ширину, блоки как в Тильде, контент до 1240px. */
-@font-face{font-family:"ZT Neue Ralewe";src:url(fonts/ralewe-regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"ZT Neue Ralewe";src:url(fonts/ralewe-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+/* VOICE: эксперт-наставник — спокойно, по-инженерному; факты → сроки → ответственность.
+   IDEA: экран CAD-станции в тёмной лаборатории: изделие сначала рождается на мониторе, потом на столе техника.
+   PICTURE: живая 3D-модель коронки на импланте из контурных линий, с размерами и панелями, как в CAD-программе.
+   COLOUR and TYPE: антрацит #0D0E0F и #151515, графит #2F2F2F, светлый #EDEDED, холодный акцент «скан» #C9CCCE только для линий CAD; Medeo Sans (заголовки) + Kreadon (текст).
+   LAYOUT: тёмные кинематографичные полосы во всю ширину, вертикальные кадры процесса, одна светлая карта — паспорт. */
+@font-face{font-family:"Medeo Sans";src:url(fonts/medeo-sans.woff2) format("woff2-variations"),url(fonts/medeo-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Kreadon;src:url(fonts/kreadon-light.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:Kreadon;src:url(fonts/kreadon-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Kreadon;src:url(fonts/kreadon-medium.woff2) format("woff2");font-weight:500;font-display:swap}
-:root{color-scheme:dark;--black:#151515;--gray:#2F2F2F;--light:#EDEDED;--mid:#8a8a8a;--line:rgba(237,237,237,.16);--lineD:rgba(21,21,21,.14)}
+:root{color-scheme:dark;--deep:#0D0E0F;--black:#151515;--gray:#2F2F2F;--light:#EDEDED;--mid:#8c8f92;--ice:#C9CCCE;--line:rgba(237,237,237,.12)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--black);color:var(--light);font:300 17px/1.6 Kreadon,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"ZT Neue Ralewe",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(34px,4.4vw,52px)}
+body{margin:0;background:var(--deep);color:var(--light);font:300 17px/1.6 Kreadon,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Medeo Sans",Kreadon,sans-serif;font-weight:500;font-variation-settings:"opsz" 32;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,56px)}
 p{margin:0}a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
-.light{background:var(--light);color:var(--black)}
-.gray{background:var(--gray)}
-.lead{color:var(--mid);max-width:620px;margin-top:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid var(--light);background:var(--light);color:var(--black);text-decoration:none;font:500 15px Kreadon,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.band{padding:clamp(64px,9vw,128px) max(5vw,16px)}
+.lead{color:var(--mid);max-width:600px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border:1px solid var(--light);background:var(--light);color:var(--black);text-decoration:none;font:400 15px Kreadon,sans-serif;cursor:pointer;transition:background .25s,color .25s}
 .btn:hover{background:transparent;color:var(--light)}
-.btn.ghost{background:transparent;color:var(--light)}.btn.ghost:hover{background:var(--light);color:var(--black)}
-.light .btn{background:var(--black);color:var(--light);border-color:var(--black)}.light .btn:hover{background:transparent;color:var(--black)}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--light);border-color:rgba(237,237,237,.4)}.btn.ghost:hover{border-color:var(--light);background:var(--light);color:var(--black)}
+.lbl{font-size:13px;color:var(--mid);letter-spacing:.02em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:20;background:rgba(21,21,21,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:28px;padding:12px max(5vw,16px);max-width:none}
-.top img{height:22px;width:auto;display:block}
-.top nav{display:flex;gap:24px;margin-left:auto;flex-wrap:wrap}
-.top nav a{text-decoration:none;font-size:15px;color:#cfcfcf}.top nav a:hover{color:#fff}
+.top{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top.on{background:rgba(13,14,15,.88);backdrop-filter:blur(10px);border-color:var(--line)}
+.top .in{display:flex;align-items:center;gap:28px;padding:16px max(5vw,16px)}
+.top img{height:22px;display:block}
+.top nav{display:flex;gap:26px;margin-left:auto;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-size:15px;color:#c9cbcd}.top nav a:hover{color:#fff}
 .top .btn{min-height:40px;padding:0 18px;font-size:14px}
 @media(max-width:860px){.top nav{display:none}.top .btn{margin-left:auto}}
 </style>
-<header class="top">
-  <div class="wrap">
-    <a href="#top" aria-label="ALIF LAB, наверх"><img src="logo-light.png" alt="ALIF LAB"></a>
-    <nav aria-label="Разделы">
-      <a href="#services">Услуги</a><a href="#process">Как работаем</a><a href="#price">Прайс</a><a href="#quality">Гарантии</a><a href="#contacts">Контакты</a>
-    </nav>
+<header class="top" id="top">
+  <div class="in">
+    <a href="#hero" aria-label="ALIF LAB, наверх"><img src="logo-light.png" alt="ALIF LAB"></a>
+    <nav aria-label="Разделы"><a href="#services">Услуги</a><a href="#process">Процесс</a><a href="#price">Прайс</a><a href="#quality">Гарантии</a><a href="#contacts">Контакты</a></nav>
     <a class="btn" href="#order">Передать кейс</a>
   </div>
 </header>
 
 <style>
-.hero{position:relative;background:radial-gradient(120% 90% at 80% 10%,#3a3a3a 0%,#1d1d1d 45%,var(--black) 75%);padding-top:clamp(48px,7vw,96px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero h1{font-size:clamp(40px,5.6vw,76px)}
-.hero .sub{margin-top:22px;font-size:clamp(17px,1.5vw,19px);color:#cfcfcf;max-width:520px}
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:120px max(5vw,16px) clamp(40px,6vw,72px);overflow:hidden;background:radial-gradient(70% 60% at 70% 40%,#232323 0%,#111315 50%,var(--deep) 80%)}
+.stage{position:absolute;inset:0}
+.stage canvas,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage video{object-position:50% 50%}
+@media(max-width:900px){.stage video{object-position:68% 30%}}
+.stage video{display:none}
+.vhud{display:none;position:absolute;inset:0;pointer-events:none}
+.stage.has-video .vhud{display:block}
+.vdim{position:absolute;inset:0;width:100%;height:100%}
+.vdim .dl{fill:none;stroke:rgba(240,238,232,.85);stroke-width:2;stroke-dasharray:900;stroke-dashoffset:900}
+.vdim text{fill:#f0eee8;font:500 22px Kreadon,sans-serif;opacity:0;transition:opacity .5s}
+.vdim .on text{opacity:1}
+.vp{position:absolute;right:4vw;width:250px;padding:14px 16px;border:1px solid rgba(240,238,232,.28);background:rgba(13,14,15,.55);backdrop-filter:blur(6px);font:400 12px Kreadon,sans-serif;color:#d9d7d2;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+.vp.on{opacity:1;transform:none}
+.vp{right:auto;width:214px}.vp.vt{top:15%;left:max(5vw,16px)}.vp.vb{top:15%;left:calc(max(5vw,16px) + 226px)}
+@media(max-height:760px){.vp.vb{display:none}}
+.vp b{display:block;font-weight:500;color:#fff;margin-bottom:8px;font-size:12px;letter-spacing:.02em}
+.vp div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-top:1px solid rgba(240,238,232,.1);white-space:nowrap}
+.vp div span:last-child{color:#fff}
+.vp svg{display:block;width:100%;height:46px;border-bottom:1px solid rgba(240,238,232,.25);border-left:1px solid rgba(240,238,232,.25)}
+.vp .g{fill:none;stroke:#f0eee8;stroke-width:1.3;vector-effect:non-scaling-stroke}
+.vp .ax{border:0;color:#9a9a96;font-size:10px;padding-top:4px}
+@media(max-width:900px){.vhud{display:none!important}}
+.stage.has-video video{display:block}.stage.has-video canvas,.stage.has-video .hud{display:none}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,14,15,.85) 0%,rgba(13,14,15,0) 20%),linear-gradient(90deg,rgba(13,14,15,.92) 0%,rgba(13,14,15,.55) 42%,rgba(13,14,15,0) 70%),linear-gradient(0deg,rgba(13,14,15,.9) 0%,rgba(13,14,15,0) 35%);pointer-events:none}
+.hud{position:absolute;inset:0;pointer-events:none;font:400 12px Kreadon,sans-serif;color:var(--ice)}
+.panel{position:absolute;border:1px solid rgba(201,204,206,.28);background:rgba(18,18,18,.5);backdrop-filter:blur(4px);padding:12px 14px;min-width:170px}
+.panel b{display:block;font-weight:500;color:#ece9e2;margin-bottom:6px;font-size:12px}
+.panel div{display:flex;justify-content:space-between;gap:16px;color:#a5a8aa;white-space:nowrap}
+.panel div span:last-child{color:var(--ice)}
+.p1{right:4vw;top:18%}.p2{right:4vw;top:44%}
+.p3{left:52%;bottom:9%;min-width:220px}
+.p3 svg{display:block;width:100%;height:38px}
+.hero .txt{position:relative;z-index:2;max-width:640px}
+.hero h1{font-size:clamp(42px,6vw,84px);line-height:1}
+.hero .sub{margin-top:22px;font-size:clamp(17px,1.4vw,19px);color:#c9cbcd;max-width:500px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.hero .tag{font-size:14px;color:var(--mid);margin-bottom:22px}
-.draw{width:100%;aspect-ratio:1/1;max-height:560px}
-.draw svg{width:100%;height:100%;display:block}
-.draw .ln{fill:none;stroke:#EDEDED;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.draw .dim{fill:none;stroke:#8a8a8a;stroke-width:1}
-.draw text{fill:#bdbdbd;font:400 13px Kreadon,sans-serif}
-.draw .path-anim{stroke-dasharray:1400;stroke-dashoffset:1400;animation:d 2.4s .2s ease-out forwards}
-@keyframes d{to{stroke-dashoffset:0}}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.draw{max-height:380px}}
+.hero .lbl{display:block;margin-bottom:20px}
+@media(max-width:900px){.p1,.p2,.p3{display:none}.shade{background:linear-gradient(180deg,rgba(13,14,15,.85) 0%,rgba(13,14,15,0) 18%),linear-gradient(0deg,rgba(13,14,15,.95) 0%,rgba(13,14,15,.75) 50%,rgba(13,14,15,.15) 78%)}.hero{align-items:end}}
 </style>
-<section class="band hero" id="top">
-  <div class="wrap">
-    <div>
-      <p class="tag">Цифровая зуботехническая лаборатория · Тюмень</p>
-      <h1>Зуботехническая лаборатория ALIF LAB — от скана до посадки за 24–72 часа</h1>
-      <p class="sub">Цирконий, пресс-керамика, CAD/CAM. Паспорт изделия в каждом заказе.</p>
-      <div class="cta">
-        <a class="btn" href="#order">Назначить тестовый заказ</a>
-        <a class="btn ghost" href="#price">Смотреть прайс</a>
-      </div>
-    </div>
-    <div class="draw" aria-hidden="true">
-      <svg viewBox="0 0 520 520">
-        <!-- коронка -->
-        <path class="ln path-anim" d="M150 170 C150 120 190 104 222 118 C240 126 252 128 260 122 C268 128 280 126 298 118 C330 104 370 120 370 170 C370 230 352 262 342 300 L326 360 C320 382 300 384 296 362 L282 300 C278 284 242 284 238 300 L224 362 C220 384 200 382 194 360 L178 300 C168 262 150 230 150 170 Z"/>
-        <path class="ln path-anim" d="M176 204 C220 222 300 222 344 204" opacity=".55"/>
-        <path class="ln" d="M196 152 C214 140 236 146 244 156 M276 156 C284 146 306 140 324 152" opacity=".45"/>
-        <!-- ось / алиф -->
-        <line class="dim" x1="260" y1="70" x2="260" y2="440" stroke-dasharray="4 6"/>
-        <!-- размер ширины -->
-        <line class="dim" x1="150" y1="78" x2="150" y2="160"/><line class="dim" x1="370" y1="78" x2="370" y2="160"/>
-        <line class="dim" x1="150" y1="88" x2="370" y2="88"/>
-        <path class="dim" d="M156 84 L150 88 L156 92 M364 84 L370 88 L364 92"/>
-        <text x="236" y="80">10,4 мм</text>
-        <!-- высота -->
-        <line class="dim" x1="380" y1="118" x2="430" y2="118"/><line class="dim" x1="342" y1="300" x2="430" y2="300"/>
-        <line class="dim" x1="420" y1="118" x2="420" y2="300"/>
-        <text x="428" y="214">7,8 мм</text>
-        <!-- зазор -->
-        <circle class="dim" cx="200" cy="372" r="30"/>
-        <line class="dim" x1="176" y1="392" x2="120" y2="440"/>
-        <text x="40" y="460">посадочный зазор</text>
-        <text x="40" y="480">0,05–0,07 мм</text>
-        <!-- материал -->
-        <line class="dim" x1="330" y1="180" x2="440" y2="400"/>
-        <text x="380" y="420">ZrO₂ multilayer</text>
-        <text x="380" y="440">оттенок A2 Vita</text>
+<section class="hero" id="hero">
+  <div class="stage" id="stage">
+    <!-- Ваше видео: положите файл hero.mp4 рядом с index.html — оно заменит анимацию -->
+    <video id="heroVideo" src="hero.mp4" poster="hero-poster.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+    <div class="vhud" id="vhud" aria-hidden="true">
+      <svg class="vdim" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+        <g id="dimC" class="sc sc2">
+          <path class="dl" d="M1250 420V900M1238 420H1262M1238 900H1262"/>
+          <text x="1268" y="680" transform="rotate(-90 1268 680)">11,5 мм</text>
+          <path class="dl" d="M1104 925H1188M1104 913V937M1188 913V937"/>
+          <text x="1204" y="933">Ø 4,1 мм</text>
+          <ellipse class="dl" cx="1146" cy="425" rx="72" ry="16"/>
+          <path class="dl" d="M1218 425L1320 360H1500"/>
+          <text x="1324" y="350">посадка 0,05 мм</text>
+        </g>
       </svg>
+      <div class="vp vt sc sc1"><b>Цифровое планирование</b><div><span>Зуб</span><span>3.6</span></div><div><span>Коронка</span><span>ZrO₂ multilayer</span></div><div><span>Абатмент</span><span>титан, индивидуальный</span></div><div><span>Оттенок</span><span>A2 Vita</span></div></div>
+      <div class="vp vb sc sc1"><b>Плотность кости</b><svg viewBox="0 0 200 50" preserveAspectRatio="none"><path class="g" id="gBone"/></svg><div class="ax"><span>0</span><span>5</span><span>10</span><span>15 мм</span></div></div>
+      <div class="vp vt sc sc2"><b>Позиция импланта</b><div><span>Угол</span><span>2,1°</span></div><div><span>Глубина</span><span>11,5 мм</span></div><div><span>Диаметр</span><span>4,1 мм</span></div><div><span>Уровень кости</span><span>0,40 мм</span></div></div>
+      <div class="vp vb sc sc2"><b>Анализ прикуса</b><svg viewBox="0 0 200 50" preserveAspectRatio="none"><path class="g" id="gBite"/></svg><div class="ax"><span>0</span><span>50</span><span>100 %</span></div></div>
+      <div class="vp vt sc sc3"><b>Окклюзия</b><div><span>Контакты</span><span>равномерные</span></div><div><span>Смыкание</span><span>в норме</span></div><div><span>Соответствие плану</span><span>да</span></div></div>
+      <div class="vp vb sc sc3"><b>Контроль качества</b><div><span>1 · файлы и оттиски</span><span>✓</span></div><div><span>2 · после обработки</span><span>✓</span></div><div><span>3 · посадка и цвет</span><span>✓</span></div></div>
     </div>
+    <canvas id="cad" aria-hidden="true"></canvas>
+    <div class="hud" aria-hidden="true">
+      <div class="panel p1"><b>Планирование · 3.6</b><div><span>Имплант</span><span>4,1 × 11,5 мм</span></div><div><span>Ось</span><span id="axis">2,1°</span></div><div><span>Зазор</span><span>0,05 мм</span></div></div>
+      <div class="panel p2"><b>Материал</b><div><span>ZrO₂</span><span>multilayer</span></div><div><span>Оттенок</span><span>A2 Vita</span></div><div><span>Абатмент</span><span>титан</span></div></div>
+      <div class="panel p3"><b>Скан · контроль поверхности</b><svg viewBox="0 0 220 38" preserveAspectRatio="none"><path id="wave" fill="none" stroke="#C9CCCE" stroke-width="1.2"/></svg></div>
+    </div>
+  </div>
+  <div class="shade"></div>
+  <div class="txt">
+    <span class="lbl">Цифровая зуботехническая лаборатория · Тюмень</span>
+    <h1>От скана до посадки за 24–72 часа</h1>
+    <p class="sub">Цирконий, пресс-керамика, CAD/CAM. Паспорт изделия в каждом заказе.</p>
+    <div class="cta"><a class="btn" href="#order">Назначить тестовый заказ</a><a class="btn ghost" href="#price">Смотреть прайс</a></div>
   </div>
 </section>
 
 <style>
-.facts{background:var(--black);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 max(5vw,16px);background:var(--deep)}
 .facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.fact{padding:32px 24px 32px 0}
-.fact+.fact{border-left:1px solid var(--line);padding-left:24px}
-.fact b{display:block;font:400 clamp(36px,4vw,52px)/1 "ZT Neue Ralewe",Georgia,serif;white-space:nowrap}
+.fact{padding:34px 24px 34px 0}.fact+.fact{border-left:1px solid var(--line);padding-left:24px}
+.fact b{display:block;font:500 clamp(36px,4vw,54px)/1 "Medeo Sans",Kreadon,sans-serif;white-space:nowrap}
 .fact span{display:block;margin-top:10px;font-size:15px;color:var(--mid)}
 @media(max-width:760px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(3){border-left:0;padding-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
 </style>
 <section class="facts" aria-label="Ключевые условия">
   <div class="wrap">
     <div class="fact"><b>48–72 ч</b><span>срок по стандартным кейсам</span></div>
-    <div class="fact"><b>24 ч</b><span>Rush — срочный заказ по доп. тарифу</span></div>
-    <div class="fact"><b>3 этапа</b><span>контроля качества на каждом изделии</span></div>
+    <div class="fact"><b>24 ч</b><span>Rush — срочно, по доп. тарифу</span></div>
+    <div class="fact"><b>3 этапа</b><span>контроля качества</span></div>
     <div class="fact"><b>12 мес</b><span>храним CAM-файлы и фотопротокол</span></div>
   </div>
 </section>
 
 <style>
-.who .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:48px;border-top:1px solid var(--lineD)}
-.who .item{padding:28px 24px 28px 0;border-bottom:1px solid var(--lineD)}
-.who h3{font-size:26px}
-.who p{margin-top:10px;font-size:15px;color:#4a4a4a}
+.reels{background:var(--black)}
+.reels .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:48px}
+.frame{margin:0;position:relative;aspect-ratio:9/14;overflow:hidden;background:#101214;border:1px solid var(--line)}
+.frame img,.frame video,.frame canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;background:linear-gradient(0deg,rgba(13,14,15,.96) 30%,rgba(13,14,15,0));font-size:14px}
+.frame figcaption b{display:block;font:400 22px "Medeo Sans",Kreadon,sans-serif;margin-bottom:2px}
+.frame figcaption span{color:#a9adb0}
+.frame .n{position:absolute;top:14px;left:16px;font-size:13px;color:var(--mid)}
+.f-scan,.f-dark{background:radial-gradient(80% 60% at 50% 40%,#232323,#111213)}
+.f-scan::after{content:"";position:absolute;left:0;right:0;height:2px;top:20%;background:linear-gradient(90deg,transparent,var(--ice),transparent);box-shadow:0 0 18px var(--ice);animation:scan 4s ease-in-out infinite alternate}
+@keyframes scan{to{top:72%}}
+@media(max-width:900px){.strip{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.frame{scroll-snap-align:start}}
+@media(max-width:520px){.strip{grid-template-columns:repeat(4,84%)}}
 </style>
-<section class="band light who" id="who">
+<section class="band reels" id="process">
   <div class="wrap">
-    <h2>Для кого мы работаем</h2>
-    <p class="lead" style="color:#555">Врачу важны точная посадка с первой примерки, предсказуемый цвет и сроки, которые не плывут. Под это выстроены наши процессы.</p>
-    <div class="grid">
-      <div class="item"><h3>Частные стоматологи и ортопеды</h3><p>Посадка с первого раза, срок 24–72 ч, чат с техником по каждому кейсу.</p></div>
-      <div class="item"><h3>Клиники 5–15 кресел</h3><p>Фиксированная прайс-матрица, единые правила логистики, один менеджер на клинику.</p></div>
-      <div class="item"><h3>Эстетическая ортопедия</h3><p>Shade-протокол, фотоконтроль, e.max и многослойный цирконий.</p></div>
-      <div class="item"><h3>Хирурги-имплантологи</h3><p>Цифровое планирование, абатменты, конструкции All-on-4/6 на титановой балке.</p></div>
-      <div class="item"><h3>Лаборатории-партнёры</h3><p>Субподряд и дизайн по сканам: совместимые форматы STL/PLY, NDA.</p></div>
+    <div class="head">
+      <div><h2>Как рождается конструкция</h2><p class="lead">Полный цифровой цикл в одной лаборатории. Что сделали, когда и кто отвечает — статус приходит в мессенджер на каждом этапе.</p></div>
+    </div>
+    <div class="strip">
+      <figure class="frame f-scan"><span class="n">Этап 1</span><canvas id="mini" aria-hidden="true"></canvas><figcaption><b>Скан и проектирование</b><span>Проверяем файлы на входе, моделируем в CAD.</span></figcaption></figure>
+      <figure class="frame f-dark"><span class="n">Этап 2</span><canvas id="mill" aria-hidden="true"></canvas><figcaption><b>Фрезеровка и печать</b><span>5-осевая фрезеровка диоксида циркония, 3D-печать.</span></figcaption></figure>
+      <figure class="frame f-dark"><span class="n">Этап 3</span><canvas id="pack" aria-hidden="true"></canvas><figcaption><b>Контроль и упаковка</b><span>3 этапа контроля, паспорт изделия, фирменная коробка.</span></figcaption></figure>
+      <figure class="frame f-dark"><span class="n">Этап 4</span><canvas id="deliv" aria-hidden="true"></canvas><figcaption><b>Доставка в клинику</b><span>Курьер «дверь в дверь» в согласованное окно, статус в мессенджере.</span></figcaption></figure>
     </div>
   </div>
 </section>
 
 <style>
 .svc .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
-.card{background:var(--black);padding:32px 28px 36px;display:flex;flex-direction:column;gap:14px;min-height:260px}
-.card svg{width:40px;height:40px;stroke:#EDEDED;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.card h3{font-size:27px;margin-top:8px}
-.card p{font-size:15px;color:#a8a8a8}
-.card .from{margin-top:auto;font-size:15px;color:var(--light);white-space:nowrap}
+.card{background:var(--deep);padding:34px 28px 36px;display:flex;flex-direction:column;gap:14px;min-height:270px;transition:background .3s}
+.card:hover{background:#121518}
+.card svg{width:40px;height:40px;stroke:var(--ice);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:28px;margin-top:8px}
+.card p{font-size:15px;color:#a3a7aa}
+.card .from{margin-top:auto;font-size:15px;white-space:nowrap}
 @media(max-width:900px){.svc .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.svc .grid{grid-template-columns:1fr}.card{min-height:0}}
 </style>
 <section class="band svc" id="services">
   <div class="wrap">
     <h2>Услуги лаборатории</h2>
-    <p class="lead">Полный цифровой цикл: скан → проектирование → фрезеровка или печать → спекание и финиш.</p>
+    <p class="lead">Коронки, виниры, работы на имплантах и All-on-4/6 — для частных врачей, клиник и лабораторий-партнёров.</p>
     <div class="grid" id="svcGrid"></div>
   </div>
 </section>
 
 <style>
-.proc .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:56px;counter-reset:s}
-.step{position:relative;padding:28px 20px 0 0;border-top:1.5px solid var(--black)}
-.step::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border:1.5px solid var(--black);background:var(--light);border-radius:50%}
-.step b{display:block;font:400 25px/1.1 "ZT Neue Ralewe",Georgia,serif}
-.step p{margin-top:10px;font-size:15px;color:#4a4a4a}
-.passport{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);margin-top:clamp(56px,7vw,96px);align-items:center}
-.pcard{background:#fff;border:1px solid var(--lineD);padding:28px 30px;font-size:15px;box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
-.pcard .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--lineD);padding-bottom:16px;margin-bottom:6px}
-.pcard .hd img{height:16px}
-.pcard .hd span{font-size:13px;color:#777}
-.pcard dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:0}
-.pcard dt,.pcard dd{margin:0;padding:9px 0;border-bottom:1px dashed var(--lineD)}
+.pass{background:var(--black)}
+.pass .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.pcard{background:#f3f2ef;color:var(--black);padding:30px 32px;font-size:15px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);transform:rotate(-1.2deg)}
+.pcard .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(21,21,21,.15);padding-bottom:16px;margin-bottom:6px;gap:12px}
+.pcard .hd img{height:16px}.pcard .hd span{font-size:13px;color:#777}
+.pcard dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr)}
+.pcard dt,.pcard dd{margin:0;padding:9px 0;border-bottom:1px dashed rgba(21,21,21,.15)}
 .pcard dt{color:#777;padding-right:24px}.pcard dd{font-weight:500;text-align:right}
 .pcard .note{font-size:13px;color:#888;margin-top:14px}
-@media(max-width:900px){.proc .steps{grid-template-columns:1fr;gap:0}.step{border-top:0;border-left:1.5px solid var(--black);padding:0 0 28px 28px}.step::before{top:0;left:-6px}.passport{grid-template-columns:1fr}}
+.who{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:0}
+.who li{padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-size:15px}
+.who li span:first-child{color:var(--light)}.who li span:last-child{color:var(--mid);text-align:right}
+@media(max-width:860px){.pass .wrap{grid-template-columns:1fr}.pcard{transform:none}}
 </style>
-<section class="band light proc" id="process">
+<section class="band pass" id="passport">
   <div class="wrap">
-    <h2>Как мы работаем с кейсом</h2>
-    <p class="lead" style="color:#555">Что сделали, когда и кто отвечает — на каждом этапе вы получаете статус в мессенджере.</p>
-    <div class="steps">
-      <div class="step"><b>Приём кейса</b><p>Скан или оттиски. Курьер забирает «дверь в дверь». Проверяем файлы на входе.</p></div>
-      <div class="step"><b>Проектирование</b><p>CAD-моделирование, при необходимости — цифровое планирование и восковая модель.</p></div>
-      <div class="step"><b>Изготовление</b><p>Фрезеровка или 3D-печать, спекание, нанесение керамики по shade-протоколу.</p></div>
-      <div class="step"><b>Контроль</b><p>Финальная проверка посадки и цвета, фото-контроль готового изделия.</p></div>
-      <div class="step"><b>Доставка</b><p>Изделие в фирменной коробке с паспортом. Курьер привозит в клинику.</p></div>
+    <div>
+      <h2>Паспорт изделия в каждом заказе</h2>
+      <p class="lead">Материал, партия, оборудование, дата и ответственный техник. Вы знаете, из чего и кем сделана каждая конструкция.</p>
+      <ul class="who">
+        <li><span>Частные стоматологи</span><span>посадка с первого раза, чат с техником</span></li>
+        <li><span>Клиники 5–15 кресел</span><span>прайс-матрица, один менеджер</span></li>
+        <li><span>Эстетика</span><span>shade-протокол и фотоконтроль</span></li>
+        <li><span>Имплантологи</span><span>планирование, абатменты, All-on-4/6</span></li>
+        <li><span>Лаборатории-партнёры</span><span>субподряд, STL/PLY, NDA</span></li>
+      </ul>
     </div>
-
-    <div class="passport">
-      <div>
-        <h2>Паспорт изделия в каждом заказе</h2>
-        <p class="lead" style="color:#555">В паспорте — материал, партия, оборудование, дата и ответственный техник. Вы всегда знаете, из чего и кем сделана конструкция.</p>
-      </div>
-      <div class="pcard" role="figure" aria-label="Пример паспорта изделия">
-        <div class="hd"><img src="logo-dark.png" alt="ALIF LAB"><span>Паспорт изделия · заказ №3421</span></div>
-        <dl>
-          <dt>Изделие</dt><dd>Коронка, зуб 2.6</dd>
-          <dt>Материал</dt><dd>ZrO₂ multilayer</dd>
-          <dt>Оттенок</dt><dd>A2 Vita</dd>
-          <dt>Посадочный зазор</dt><dd>0,05 мм</dd>
-          <dt>Оборудование</dt><dd>5-осевая фрезеровка</dd>
-          <dt>Готовность</dt><dd>чт, 16:00</dd>
-          <dt>Ответственный</dt><dd>техник Муса</dd>
-        </dl>
-        <p class="note">Пример заполнения паспорта</p>
-      </div>
+    <div class="pcard" role="figure" aria-label="Пример паспорта изделия">
+      <div class="hd"><img src="logo-dark.png" alt="ALIF LAB"><span>Паспорт изделия · заказ №3421</span></div>
+      <dl>
+        <dt>Изделие</dt><dd>Коронка на импланте, 3.6</dd>
+        <dt>Материал</dt><dd>ZrO₂ multilayer</dd>
+        <dt>Оттенок</dt><dd>A2 Vita</dd>
+        <dt>Абатмент</dt><dd>титановый, индивидуальный</dd>
+        <dt>Посадочный зазор</dt><dd>0,05 мм</dd>
+        <dt>Готовность</dt><dd>чт, 16:00</dd>
+        <dt>Ответственный</dt><dd>техник Муса</dd>
+      </dl>
+      <p class="note">Пример заполнения паспорта</p>
     </div>
   </div>
 </section>
 
 <style>
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-top:40px;padding-bottom:6px;scrollbar-width:thin}
-.tab{flex:none;min-height:44px;padding:0 18px;background:transparent;border:1px solid var(--line);color:#cfcfcf;font:400 15px Kreadon,sans-serif;cursor:pointer}
+.tab{flex:none;min-height:44px;padding:0 18px;background:transparent;border:1px solid var(--line);color:#c9cbcd;font:400 15px Kreadon,sans-serif;cursor:pointer}
 .tab[aria-selected=true]{background:var(--light);color:var(--black);border-color:var(--light)}
 .ptable{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px}
-.ptable td{padding:16px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
-.ptable td:last-child{text-align:right;white-space:nowrap;font:400 24px "ZT Neue Ralewe",Georgia,serif;padding-left:24px}
-.ptable .cat{font-size:13px;color:var(--mid);display:block;margin-bottom:2px}
+.ptable td{padding:17px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.ptable td:last-child{text-align:right;white-space:nowrap;font:400 24px "Medeo Sans",Kreadon,sans-serif;padding-left:24px}
 .pnote{margin-top:22px;font-size:14px;color:var(--mid)}
 </style>
-<section class="band gray" id="price">
+<section class="band" id="price">
   <div class="wrap">
     <h2>Прайс 2026</h2>
-    <p class="lead" style="color:#b5b5b5">Цены в рублях за единицу. Для клиник с регулярными заказами — фиксированная прайс-матрица по договору.</p>
-    <div class="tabs" role="tablist" id="tabs"></div>
+    <p class="lead">Цены в рублях за единицу. Для клиник с регулярными заказами — фиксированная прайс-матрица по договору.</p>
+    <div class="tabs" role="tablist" id="tabs" aria-label="Категории прайса"></div>
     <table class="ptable"><tbody id="ptbody"></tbody></table>
-    <p class="pnote">Rush 24 ч — по дополнительному тарифу. Точную стоимость сложного кейса рассчитает менеджер.</p>
+    <p class="pnote">Rush 24 ч — по дополнительному тарифу. Стоимость сложного кейса рассчитает менеджер.</p>
   </div>
 </section>
 
 <style>
-.qa .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
-.qa img{width:100%;height:100%;max-height:600px;object-fit:cover;display:block}
-.qa ul{list-style:none;padding:0;margin:32px 0 0}
-.qa li{padding:20px 0;border-top:1px solid var(--lineD)}
-.qa li b{display:block;font:400 25px/1.15 "ZT Neue Ralewe",Georgia,serif}
-.qa li span{display:block;margin-top:6px;font-size:15px;color:#4a4a4a}
-@media(max-width:860px){.qa .wrap{grid-template-columns:1fr}.qa img{max-height:380px}}
+.qa{background:var(--black)}
+.qa .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--line)}
+.q{padding:28px 24px 8px 0}.q+.q{padding-left:24px;border-left:1px solid var(--line)}
+.q b{display:block;font:400 26px/1.15 "Medeo Sans",Kreadon,sans-serif}
+.q span{display:block;margin-top:10px;font-size:15px;color:#a3a7aa}
+@media(max-width:900px){.qa .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.q:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:520px){.qa .wrap{grid-template-columns:1fr}.q,.q+.q{border-left:0;padding-left:0;border-bottom:1px solid var(--line);padding-bottom:24px}}
 </style>
-<section class="band light qa" id="quality">
+<section class="band qa" id="quality">
+  <div class="wrap" style="display:block;margin-top:0;border:0"><h2>Контроль качества и гарантии</h2></div>
   <div class="wrap">
-    <div>
-      <h2>Контроль качества и гарантии</h2>
-      <ul>
-        <li><b>3-ступенчатый контроль</b><span>Входной контроль файлов и оттисков → контроль после обработки → финальная проверка посадки и цвета. Ведём журнал несоответствий.</span></li>
-        <li><b>Бесплатная корректировка</b><span>Если изделие не соответствует ТЗ, переделываем без оплаты.</span></li>
-        <li><b>Сертифицированные материалы</b><span>Цирконий, e.max, PMMA — только сертифицированные партии, номер партии в паспорте.</span></li>
-        <li><b>Договор и NDA</b><span>Работаем по договору, прозрачная прайс-матрица и отчётность для клиник.</span></li>
-      </ul>
-    </div>
-    <img src="box.jpg" alt="Белые коробки ALIF LAB для доставки изделий">
+    <div class="q"><b>3-ступенчатый контроль</b><span>Входной контроль файлов → контроль после обработки → финальная проверка посадки и цвета.</span></div>
+    <div class="q"><b>Бесплатная корректировка</b><span>Если изделие не соответствует ТЗ, переделываем без оплаты.</span></div>
+    <div class="q"><b>Сертифицированные материалы</b><span>Цирконий, e.max, PMMA — номер партии указан в паспорте.</span></div>
+    <div class="q"><b>Договор и NDA</b><span>Прозрачная прайс-матрица и отчётность для клиник.</span></div>
   </div>
 </section>
 
 <style>
 .order .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px)}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.form label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:#b5b5b5}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.form label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:#a9adb0}
 .form .full{grid-column:1/-1}
-.form input,.form select,.form textarea{font:400 16px Kreadon,sans-serif;color:var(--light);background:transparent;border:0;border-bottom:1px solid #5a5a5a;padding:10px 0;min-height:44px;border-radius:0}
+.form input,.form select,.form textarea{font:300 16px Kreadon,sans-serif;color:var(--light);background:transparent;border:0;border-bottom:1px solid #4a4d50;padding:10px 0;min-height:44px;border-radius:0}
 .form select option{background:var(--black)}
 .form textarea{resize:vertical;min-height:88px}
-.form input:focus,.form select:focus,.form textarea:focus{border-bottom-color:var(--light);outline:none}
+.form input:focus,.form select:focus,.form textarea:focus{border-bottom-color:var(--ice);outline:none}
 .form .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:12px}
-.form .hint{font-size:13px;color:var(--mid);max-width:320px}
+.form .hint{font-size:14px;color:var(--mid)}
 .offer{margin-top:32px;padding:24px;border:1px solid var(--line)}
-.offer b{font:400 24px "ZT Neue Ralewe",Georgia,serif;display:block}
-.offer p{font-size:15px;color:#a8a8a8;margin-top:8px}
+.offer b{font:400 24px "Medeo Sans",Kreadon,sans-serif;display:block}
+.offer p{font-size:15px;color:#a3a7aa;margin-top:8px}
 @media(max-width:860px){.order .wrap{grid-template-columns:1fr}}
 @media(max-width:520px){.form{grid-template-columns:1fr}}
 </style>
@@ -298,27 +313,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <label>Телефон<input id="fPhone" type="tel" autocomplete="tel" placeholder="+7"></label>
       <label>Вид работы<select id="fType"></select></label>
       <label class="full">Комментарий<textarea id="fNote" placeholder="Зуб, оттенок, желаемый срок, адрес забора"></textarea></label>
-      <div class="row">
-        <a class="btn" id="waBtn" href="https://wa.me/79292638808" target="_blank" rel="noopener">Отправить в WhatsApp</a>
-        <span class="hint">Или позвоните: <a href="tel:+79292638808">+7 (929) 263-88-08</a></span>
-      </div>
+      <div class="row"><a class="btn" id="waBtn" href="https://wa.me/79292638808" target="_blank" rel="noopener">Отправить в WhatsApp</a><span class="hint">или позвоните: <a href="tel:+79292638808">+7 (929) 263-88-08</a></span></div>
     </form>
   </div>
 </section>
 
 <style>
-.ct{padding:0}
-.ct .wrap{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.ct .info{padding:clamp(56px,8vw,112px) max(5vw,16px);display:flex;flex-direction:column;gap:28px}
-.ct img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block}
-.ct dt{font-size:14px;color:#777}
-.ct dd{margin:4px 0 0;font:400 clamp(24px,2.4vw,30px)/1.2 "ZT Neue Ralewe",Georgia,serif}
-.ct dd a{text-decoration:none}.ct dd a:hover{text-decoration:underline}
+.ct{padding:0;background:var(--black)}
+.ct .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ct .info{padding:clamp(64px,9vw,128px) max(5vw,16px);display:flex;flex-direction:column;gap:28px}
+.ct img{width:100%;height:100%;min-height:440px;object-fit:cover;display:block}
 .ct dl{margin:0;display:grid;gap:22px}
-@media(max-width:860px){.ct .wrap{grid-template-columns:1fr}.ct img{min-height:280px;max-height:360px}}
+.ct dt{font-size:14px;color:var(--mid)}
+.ct dd{margin:4px 0 0;font:400 clamp(24px,2.4vw,30px)/1.2 "Medeo Sans",Kreadon,sans-serif}
+.ct dd a{text-decoration:none}.ct dd a:hover{text-decoration:underline}
+@media(max-width:860px){.ct .in{grid-template-columns:1fr}.ct img{min-height:280px;max-height:360px}}
+.foot{padding:36px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mid)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.foot img{height:18px}
 </style>
-<section class="band light ct" id="contacts">
-  <div class="wrap">
+<section class="ct" id="contacts">
+  <div class="in">
     <div class="info">
       <h2>Контакты</h2>
       <dl>
@@ -327,25 +342,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <div><dt>Соцсети</dt><dd>@alif_lab</dd></div>
       </dl>
     </div>
-    <img src="facade.jpg" alt="Вывеска ALIF LAB «Ювелирная точность» на фасаде">
+    <img src="facade.jpg" alt="Вывеска ALIF LAB на фасаде">
   </div>
 </section>
-
-<style>
-.foot{padding:40px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mid)}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
-.foot img{height:18px;opacity:.9}
-</style>
-<footer class="foot">
-  <div class="wrap">
-    <img src="logo-light.png" alt="ALIF LAB">
-    <span>Зуботехническая лаборатория полного цикла · Тюмень</span>
-    <span>© <span id="yr">2026</span> ALIF LAB</span>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><img src="logo-light.png" alt="ALIF LAB"><span>Зуботехническая лаборатория полного цикла · Тюмень</span><span>© <span id="yr">2026</span> ALIF LAB</span></div></footer>
 
 <script>
 {
+/* ---------- данные ---------- */
 const PRICE=[
  ["Модели",[["Диагностика",500],["Гипсовая (принтовая) разборная модель",1000],["Гипсовая (принтованная) разборная модель под импланты",2000],["Мастер модель",100],["3D-модель на имплантах",2200]]],
  ["Диагностика",[["Цифровое планирование",1000],["Моделирование из воска",1000]]],
@@ -361,7 +365,7 @@ const PRICE=[
 ];
 const fmt=n=>n.toLocaleString("ru-RU")+" ₽";
 const icon={
- crown:'<path d="M8 12c0-4 3-5 5-4l3 1 3-1c2-1 5 0 5 4 0 6-2 8-3 12l-1 6c-1 2-3 2-3 0l-1-5h-0l-1 5c0 2-2 2-3 0l-1-6C10 20 8 18 8 12Z"/>',
+ crown:'<path d="M8 12c0-4 3-5 5-4l3 1 3-1c2-1 5 0 5 4 0 6-2 8-3 12l-1 6c-1 2-3 2-3 0l-1-5-1 5c0 2-2 2-3 0l-1-6C10 20 8 18 8 12Z"/>',
  veneer:'<path d="M12 6c4-1 10-1 12 2l-2 22c-3 2-7 2-9 0Z"/><path d="M16 10v16"/>',
  implant:'<path d="M12 6h16M14 6c0 3 2 4 6 4s6-1 6-4"/><path d="M17 10h6l-1 4h-4ZM17 14h6M18 18h4M18.5 22h3M19 26h2l-1 4Z"/>',
  bridge:'<path d="M4 14h32M6 14v8c0 3 2 4 4 4M18 14v8c0 3 2 4 2 4s2-1 2-4v-8M34 14v8c0 3-2 4-4 4"/><path d="M4 10h32"/>',
@@ -369,46 +373,276 @@ const icon={
  model:'<rect x="6" y="20" width="28" height="10" rx="2"/><path d="M10 20v-6c0-2 4-2 4 0v6M18 20v-8c0-2 4-2 4 0v8M26 20v-6c0-2 4-2 4 0v6"/>'
 };
 const SVC=[
- ["crown","Коронки из циркония и e.max","В полную анатомию или с нанесением керамики, в том числе на имплантах. Есть бюджетная линейка циркония STC.",3500],
+ ["crown","Коронки из циркония и e.max","В полную анатомию или с нанесением керамики, в том числе на имплантах. Есть бюджетная линейка STC.",3500],
  ["veneer","Виниры и вкладки","Виниры E-max, вкладки Inlay/Onlay, керамические и культевые вкладки.",2500],
  ["implant","Работы на имплантах","Индивидуальные титановые и циркониевые абатменты, коронки на имплантах и мультиюнитах.",3000],
  ["bridge","All-on-4/6","Акриловые и циркониевые конструкции на титановой балке, балки КХС для временных протезов.",70000],
  ["guard","Каппы и сплинты","Защитные каппы при бруксизме, каппы для отбеливания, депрограмматор Коиса.",3000],
- ["model","Модели и планирование","Принтованные разборные модели, цифровое планирование, восковое моделирование, PMMA-временные.",500]
+ ["model","Модели и планирование","Принтованные модели, цифровое планирование, восковое моделирование, PMMA-временные.",500]
 ];
 document.getElementById("svcGrid").innerHTML=SVC.map(([i,t,d,p])=>`<article class="card"><svg viewBox="0 0 40 40" aria-hidden="true">${icon[i]}</svg><h3>${t}</h3><p>${d}</p><span class="from">от ${fmt(p)}</span></article>`).join("");
 
+/* ---------- прайс ---------- */
 const tabs=document.getElementById("tabs"),tb=document.getElementById("ptbody");
-tabs.innerHTML=PRICE.map(([c],i)=>`<button class="tab" role="tab" id="t${i}" aria-selected="${i===0}" data-i="${i}">${c}</button>`).join("");
-function show(i){
-  [...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));
-  tb.innerHTML=PRICE[i][1].map(([n,p])=>`<tr><td>${n}</td><td>${fmt(p)}</td></tr>`).join("");
-}
+tabs.innerHTML=PRICE.map(([c],i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-i="${i}">${c}</button>`).join("");
+function show(i){[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));tb.innerHTML=PRICE[i][1].map(([n,p])=>`<tr><td>${n}</td><td>${fmt(p)}</td></tr>`).join("")}
 tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)show(+b.dataset.i)});
-tabs.addEventListener("keydown",e=>{
-  const cur=[...tabs.children].findIndex(b=>b.getAttribute("aria-selected")==="true");
-  let n=cur;if(e.key==="ArrowRight")n=Math.min(cur+1,PRICE.length-1);else if(e.key==="ArrowLeft")n=Math.max(cur-1,0);else return;
-  e.preventDefault();show(n);tabs.children[n].focus();tabs.children[n].scrollIntoView({block:"nearest",inline:"nearest"});
-});
+tabs.addEventListener("keydown",e=>{const cur=[...tabs.children].findIndex(b=>b.getAttribute("aria-selected")==="true");let n=cur;if(e.key==="ArrowRight")n=Math.min(cur+1,PRICE.length-1);else if(e.key==="ArrowLeft")n=Math.max(cur-1,0);else return;e.preventDefault();show(n);tabs.children[n].focus();tabs.children[n].scrollIntoView({block:"nearest",inline:"nearest"})});
 show(0);
 
+/* ---------- форма → WhatsApp ---------- */
 const sel=document.getElementById("fType");
 sel.innerHTML=['Выберите вид работы',...SVC.map(s=>s[1]),'Тестовый заказ','Другое'].map((t,i)=>`<option${i?'':' value=""'}>${t}</option>`).join("");
 const ids=["fName","fClinic","fPhone","fType","fNote"],wa=document.getElementById("waBtn");
-function upd(){
-  const v=Object.fromEntries(ids.map(id=>[id,document.getElementById(id).value.trim()]));
-  const lines=["Здравствуйте! Заявка с сайта ALIF LAB."];
-  if(v.fName)lines.push("Имя: "+v.fName);
-  if(v.fClinic)lines.push("Клиника: "+v.fClinic);
-  if(v.fPhone)lines.push("Телефон: "+v.fPhone);
-  if(v.fType)lines.push("Вид работы: "+v.fType);
-  if(v.fNote)lines.push("Комментарий: "+v.fNote);
-  wa.href="https://wa.me/79292638808?text="+encodeURIComponent(lines.join("\n"));
-}
+const labels={fName:"Имя",fClinic:"Клиника",fPhone:"Телефон",fType:"Вид работы",fNote:"Комментарий"};
+function upd(){const l=["Здравствуйте! Заявка с сайта ALIF LAB."];for(const id of ids){const v=document.getElementById(id).value.trim();if(v)l.push(labels[id]+": "+v)}wa.href="https://wa.me/79292638808?text="+encodeURIComponent(l.join("\n"))}
 ids.forEach(id=>document.getElementById(id).addEventListener("input",upd));
-document.getElementById("form").addEventListener("submit",e=>e.preventDefault());
-upd();
+document.getElementById("form").addEventListener("submit",e=>e.preventDefault());upd();
 document.getElementById("yr").textContent=new Date().getFullYear();
+
+/* ---------- шапка ---------- */
+const top=document.getElementById("top");
+const onScroll=()=>top.classList.toggle("on",scrollY>40);addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* ---------- видео вместо анимации, если есть hero.mp4 ---------- */
+const stage=document.getElementById("stage"),vid=document.getElementById("heroVideo");
+vid.addEventListener("loadeddata",()=>{stage.classList.add("has-video");vid.play().catch(()=>{})});
+vid.addEventListener("error",()=>vid.remove());
+
+/* ---------- 3D в стиле CAD: челюсть, коронка на импланте, диск фрезеровки ---------- */
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TAU=Math.PI*2;
+// профиль коронки: t 0 (шейка) → 1 (жевательная/режущая поверхность)
+function prof(t){return t<.18?.7+t*1.4:t<.72?.95+.05*Math.sin((t-.18)/.54*Math.PI):1-.5*Math.pow((t-.72)/.28,1.5)}
+// один зуб/коронка в локальной системе: центр c, касательная tx,tz, высота h, ширина w, глубина d, dir +1 вверх / -1 вниз
+function tooth(L,c,tx,tz,w,d,h,dir,kind,col,al,rings=8,mer=12){
+  const nx=-tz,nz=tx,N=28;
+  const pt=(a,t)=>{let r=prof(t);
+    let cusp=0;if(t>.8){const k=(t-.8)/.2;cusp=kind==="m"?.16*k*Math.cos(2*a)*Math.cos(2*a+1):kind==="c"?-.25*k*k*(1-Math.abs(Math.cos(a))):0}
+    const lx=Math.cos(a)*w/2*r,lz=Math.sin(a)*d/2*r*(kind==="i"&&t>.6?1-(t-.6)*1.6:1);
+    return[c[0]+tx*lx+nx*lz,c[1]+dir*(t*h+cusp*h),c[2]+tz*lx+nz*lz]};
+  for(let k=0;k<=rings;k++){const t=k/rings,p=[];for(let i=0;i<=N;i++)p.push(pt(i/N*TAU,t));L.push({p,c:col,a:al,f:true,top:k===rings})}
+  for(let i=0;i<mer;i++){const a=i/mer*TAU,p=[];for(let k=0;k<=10;k++)p.push(pt(a,k/10));L.push({p,c:col,a:al*.5})}
+}
+function implant(L,c,dir,len,col,al){
+  const h=[];for(let i=0;i<=360;i++){const s=i/360,a=s*TAU*10;const r=.2-.07*s;h.push([c[0]+r*Math.cos(a),c[1]-dir*(.05+s*len),c[2]+r*Math.sin(a)])}L.push({p:h,c:col,a:al});
+  for(let i=0;i<6;i++){const a=i/6*TAU,p=[];for(let k=0;k<=8;k++){const s=k/8,r=.17-.06*s;p.push([c[0]+r*Math.cos(a),c[1]-dir*(.05+s*len),c[2]+r*Math.sin(a)])}L.push({p,c:col,a:al*.6})}
+  for(let k=0;k<3;k++){const p=[],r=.24-k*.02;for(let i=0;i<=28;i++){const a=i/28*TAU;p.push([c[0]+r*Math.cos(a),c[1]+dir*(k*.06),c[2]+r*Math.sin(a)])}L.push({p,c:"#ffffff",a:al})}
+}
+// зубная дуга
+function arch(u){return[2.25*Math.sin(u),2.1*Math.cos(u)-1.2]}
+function buildJaw(){
+  const L=[],dense=[];let len=0,prev=arch(-1.7);
+  for(let i=0;i<=600;i++){const u=-1.7+i/600*3.4,q=arch(u);len+=Math.hypot(q[0]-prev[0],q[1]-prev[1]);dense.push([len,q[0],q[1],u]);prev=q}
+  const at=s=>{for(const d of dense)if(d[0]>=s)return d;return dense[dense.length-1]};
+  const tangent=u=>{const a=arch(u-.001),b=arch(u+.001),l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[(b[0]-a[0])/l,(b[1]-a[1])/l]};
+  // ширины зубов от центра к краю: резцы, клык, премоляры, моляры
+  const types=[["i",.6,.42,.7],["i",.5,.4,.64],["c",.56,.58,.74],["p",.52,.62,.55],["p",.52,.64,.52],["m",.84,.82,.46],["m",.78,.8,.42]];
+  const half=types.reduce((s,t)=>s+t[1],0),mid=len/2,scale=(len*.47)/half;
+  for(const jaw of [{y:0,dir:1,sh:1}]){
+    for(const side of [1,-1]){
+      let s=0;types.forEach((tp,idx)=>{
+        const w=tp[1]*scale,center=mid+side*(s+w/2);s+=w;
+        const d0=at(center),[tx,tz]=tangent(d0[3]);
+        const isImp=jaw.dir===1&&side===-1&&idx===5;
+        const base=[d0[1]*jaw.sh,jaw.y,d0[2]*jaw.sh];
+        const col=isImp?"#ffffff":"#C9CCCE",al=isImp?.95:.3;
+        tooth(L,base,tx,tz,w*.92,tp[2]*scale*.9,tp[3],jaw.dir,tp[0],col,al,isImp?10:6,isImp?14:10);
+        if(isImp){implant(L,base,1,1.25,"#e6e3dc",.95);L.imp=base;L.impW=w}
+      });
+    }
+    // костная ткань / десна: линии вдоль дуги
+    for(const [off,dy,a] of [[.34,-.02,.4],[.42,-.45,.2],[.36,-.95,.12],[-.3,-.02,.3],[-.3,-.6,.12]]){
+      const p=[];for(let i=0;i<=120;i++){const u=-1.5+i/120*3.0,q=arch(u),[tx,tz]=tangent(u);p.push([(q[0]+(-tz)*off)*jaw.sh,jaw.y+jaw.dir*dy,(q[1]+tx*off)*jaw.sh])}
+      L.push({p,c:"#a7a9a8",a:a*(jaw.dir===1?1:.7)});
+    }
+  }
+  return L;
+}
+function buildCrown(){const L=[],W=1.15,D=1.0,Hc=.85,y0=.42,N=48;
+  const se=a=>{const n=3.2;return 1/Math.pow(Math.pow(Math.abs(Math.cos(a)),n)+Math.pow(Math.abs(Math.sin(a)),n),1/n)};
+  const sc=t=>t<.5?.74+.26*Math.sin(t/.5*Math.PI/2):t<.82?1:1-.12*Math.pow((t-.82)/.18,2);
+  const cusp=a=>.1*Math.cos(4*a-Math.PI/4*4/4)*1;
+  const pt=(a,t)=>{const r=se(a)*sc(t),k=t>.82?(t-.82)/.18:0;return[Math.cos(a)*W/2*r,y0+t*Hc+k*k*cusp(a),Math.sin(a)*D/2*r]};
+  for(let k=0;k<=9;k++){const t=k/9,p=[];for(let i=0;i<=N;i++)p.push(pt(i/N*TAU,t));L.push({p,c:"#E8E5DE",a:k===9?.9:.45})}
+  for(let i=0;i<16;i++){const a=i/16*TAU,p=[];for(let k=0;k<=14;k++)p.push(pt(a,k/14));L.push({p,c:"#E8E5DE",a:.3})}
+  // жевательная поверхность: бугры и фиссуры
+  const top=y0+Hc;
+  for(const [ax,az] of [[-.27,-.24],[.27,-.24],[-.27,.24],[.27,.24]]){const p=[];for(let i=0;i<=24;i++){const a=i/24*TAU;p.push([ax+.15*Math.cos(a),top+.06,az+.13*Math.sin(a)])}L.push({p,c:"#ffffff",a:.55})}
+  L.push({p:[[-.45,top-.02,0],[-.15,top-.06,0],[.15,top-.06,0],[.45,top-.02,0]],c:"#ffffff",a:.8});
+  L.push({p:[[0,top-.02,-.4],[0,top-.06,-.12],[0,top-.06,.12],[0,top-.02,.4]],c:"#ffffff",a:.8});
+  // абатмент
+  for(const [y,r] of [[y0,.3],[y0-.12,.27],[.14,.22]])ring(L,0,y,0,r,"#cfcfcc",.7,32);
+  for(let i=0;i<8;i++){const a=i/8*TAU;L.push({p:[[.3*Math.cos(a),y0,.3*Math.sin(a)],[.22*Math.cos(a),.14,.22*Math.sin(a)]],c:"#cfcfcc",a:.4})}
+  implant(L,[0,.14,0],1,1.25,"#d6d4cf",.65);
+  return L}
+function buildDisc(){
+  const L=[],R=1.55,T=.32;
+  for(const y of [T,-T,0]){const p=[];for(let i=0;i<=64;i++){const a=i/64*TAU;p.push([R*Math.cos(a),y,R*Math.sin(a)])}L.push({p,c:"#e7e3da",a:y?0.75:.3})}
+  for(let i=0;i<24;i++){const a=i/24*TAU;L.push({p:[[R*Math.cos(a),T,R*Math.sin(a)],[R*Math.cos(a),-T,R*Math.sin(a)]],c:"#e7e3da",a:.2})}
+  [[-.6,-.35],[.45,-.55],[.2,.5],[-.55,.55],[.85,.25]].forEach(([x,z],i)=>{for(let k=0;k<3;k++){const p=[],r=.32-k*.07;for(let j=0;j<=28;j++){const a=j/28*TAU;const rr=r*(1+.08*Math.cos(4*a));p.push([x+rr*Math.cos(a),T-k*.04,z+rr*Math.sin(a)*.85])}L.push({p,c:"#C9CCCE",a:.7-k*.15})}});
+  return L;
+}
+const JAW=buildJaw(),DISC=buildDisc();let CROWN=null;
+function setup(cv){const ctx=cv.getContext("2d");const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);ctx.setTransform(d,0,0,d,0,0)};const ro=new ResizeObserver(fit);ro.observe(cv);fit();return ctx}
+function cam(W,H,o){const cx=W*o.x,cy=H*o.y,S=o.S,cyR=Math.cos(o.ry),syR=Math.sin(o.ry),cxR=Math.cos(o.rx),sxR=Math.sin(o.rx);
+  return([x,y,z])=>{let X=x*cyR+z*syR,Z=-x*syR+z*cyR;let Y=y*cxR-Z*sxR;Z=y*sxR+Z*cxR;const f=6/(6-Z*.8);return[cx+X*S*f,cy-Y*S*f,Z]}}
+function lines(ctx,L,P,hl){
+  for(const l of L){ctx.beginPath();let z=0;l.p.forEach((p,i)=>{const q=P(p);z+=q[2];i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});z/=l.p.length;
+    ctx.globalAlpha=Math.min(1,l.a*(.6+.4*Math.max(-1,Math.min(1,z/2))+.0)*(hl?hl(l):1));ctx.strokeStyle=l.c;ctx.lineWidth=l.a>.8?1.3:1;ctx.stroke();if(l.f){ctx.globalAlpha=l.top?l.a*.5:l.a*.16;ctx.fillStyle=l.top?l.c:"#ece9e2";ctx.fill()}}
+  ctx.globalAlpha=1;
+}
+function grid(ctx,P,y,n,st){ctx.lineWidth=1;ctx.strokeStyle="rgba(201,204,206,.06)";for(let i=-n;i<=n;i++){let a=P([i*st,y,-n*st]),b=P([i*st,y,n*st]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();a=P([-n*st,y,i*st]);b=P([n*st,y,i*st]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}}
+function dimV(ctx,x,y1,y2,label){ctx.beginPath();ctx.moveTo(x-5,y1);ctx.lineTo(x+5,y1);ctx.moveTo(x-5,y2);ctx.lineTo(x+5,y2);ctx.moveTo(x,y1);ctx.lineTo(x,y2);ctx.stroke();ctx.save();ctx.translate(x-9,(y1+y2)/2+22);ctx.rotate(-Math.PI/2);ctx.fillText(label,0,0);ctx.restore()}
+function drawJaw(ctx,cv,t){
+  const W=cv.clientWidth,H=cv.clientHeight,wide=W>900;
+  ctx.clearRect(0,0,W,H);
+  const P=cam(W,H,{x:wide?.66:.56,y:wide?.52:.32,S:wide?Math.min(W*.1,H*.19):Math.min(W*.17,H*.13),ry:.6*Math.sin(t*.25),rx:-.5});
+  grid(ctx,P,-1.6,8,.5);
+  lines(ctx,JAW,P);
+  const imp=JAW.imp;if(!imp)return;
+  ctx.strokeStyle="rgba(237,237,237,.5)";ctx.fillStyle="rgba(237,237,237,.8)";ctx.font="12px Kreadon, sans-serif";
+  const a=P([imp[0],imp[1]-.05,imp[2]]),b=P([imp[0],imp[1]-1.3,imp[2]]);
+  dimV(ctx,a[0]-48,a[1],b[1],"11,5 мм");
+  const g=P(imp);ctx.strokeStyle="rgba(201,204,206,.9)";ctx.beginPath();ctx.ellipse(g[0],g[1],28,8,0,0,TAU);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(g[0]+30,g[1]);ctx.lineTo(g[0]+70,g[1]-40);ctx.lineTo(g[0]+150,g[1]-40);ctx.stroke();
+  ctx.fillStyle="#ffffff";ctx.fillText("3.6 · коронка ZrO₂ на импланте",g[0]+74,g[1]-48);
+  // плоскость скана
+  const sy=-1.2+((Math.sin(t*.8)+1)/2)*2.4,l1=P([-2.8,sy,-.6]),l2=P([2.8,sy,-.6]);
+  ctx.strokeStyle="rgba(201,204,206,.35)";ctx.setLineDash([3,6]);ctx.beginPath();ctx.moveTo(l1[0],l1[1]);ctx.lineTo(l2[0],l2[1]);ctx.stroke();ctx.setLineDash([]);
+}
+function drawCrown(ctx,cv,t){if(!CROWN)CROWN=buildCrown();const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);const P=cam(W,H,{x:.5,y:.42,S:Math.min(W*.3,H*.17),ry:t*.4,rx:-.35});grid(ctx,P,-1.4,5,.5);lines(ctx,CROWN,P)}
+function drawDisc(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);const P=cam(W,H,{x:.5,y:.4,S:Math.min(W*.25,H*.16),ry:t*.15,rx:-.62});lines(ctx,DISC,P);
+  // фреза
+  const x=.45*Math.sin(t*1.1),z=.4*Math.cos(t*.7),top=P([x,1.6,z]),bot=P([x,.36,z]);
+  ctx.strokeStyle="rgba(237,237,237,.75)";ctx.lineWidth=1.2;const w=6;
+  ctx.beginPath();ctx.moveTo(top[0]-w,top[1]);ctx.lineTo(bot[0]-w*.6,bot[1]);ctx.lineTo(bot[0]+w*.6,bot[1]);ctx.lineTo(top[0]+w,top[1]);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(top[0]-w*2,top[1]);ctx.lineTo(top[0]+w*2,top[1]);ctx.lineTo(top[0]+w*2,top[1]-40);ctx.lineTo(top[0]-w*2,top[1]-40);ctx.closePath();ctx.stroke();
+  ctx.fillStyle="rgba(201,204,206,.9)";for(let i=0;i<6;i++){const a=t*6+i;ctx.globalAlpha=.6;ctx.fillRect(bot[0]+Math.cos(a)*10,bot[1]+Math.sin(a*1.3)*4,1.5,1.5)}ctx.globalAlpha=1}
+/* ---------- кадры процесса: фрезеровка, контроль и упаковка, доставка ---------- */
+const INK="#E8E5DE",SIL="#B9BCBE",DIM="#7d8184";
+function rotX(p,a){const c=Math.cos(a),s=Math.sin(a);return[p[0],p[1]*c-p[2]*s,p[1]*s+p[2]*c]}
+function rotZ(p,a){const c=Math.cos(a),s=Math.sin(a);return[p[0]*c-p[1]*s,p[0]*s+p[1]*c,p[2]]}
+function ring(L,cx,cy,cz,r,col,a,n=40,sx=1,sz=1){const p=[];for(let i=0;i<=n;i++){const t=i/n*TAU;p.push([cx+r*Math.cos(t)*sx,cy,cz+r*Math.sin(t)*sz])}L.push({p,c:col,a})}
+function cylinder(L,cx,cz,y0,y1,r0,r1,col,a,n=6){for(let k=0;k<=1;k++)ring(L,cx,k?y1:y0,cz,k?r1:r0,col,a);for(let i=0;i<n;i++){const t=i/n*TAU;L.push({p:[[cx+r0*Math.cos(t),y0,cz+r0*Math.sin(t)],[cx+r1*Math.cos(t),y1,cz+r1*Math.sin(t)]],c:col,a:a*.6})}}
+function boxL(L,x0,y0,z0,x1,y1,z1,col,a){const v=[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]];[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>L.push({p:[v[i],v[j]],c:col,a}))}
+function label(ctx,txt,x,y,col="rgba(232,229,222,.8)",size=11){ctx.fillStyle=col;ctx.font=size+"px Kreadon, sans-serif";ctx.fillText(txt,x,y)}
+
+/* фрезеровка: диск в держателе, коронки на коннекторах, шпиндель с фрезой */
+const MILL=(()=>{const D=[],R=1.45,T=.26;
+  ring(D,0,T,0,R,INK,.8,64);ring(D,0,-T,0,R,INK,.5,64);
+  for(let i=0;i<32;i++){const a=i/32*TAU;D.push({p:[[R*Math.cos(a),T,R*Math.sin(a)],[R*Math.cos(a),-T,R*Math.sin(a)]],c:INK,a:.18})}
+  ring(D,0,.05,0,R+.22,SIL,.55,64);ring(D,0,-.05,0,R+.22,SIL,.4,64);
+  for(let i=0;i<4;i++){const a=i/4*TAU+.4,c=Math.cos(a),s=Math.sin(a),r=R+.32;const pts=[[-.12,-.1],[.12,-.1],[.12,.1],[-.12,.1],[-.12,-.1]].map(([u,v])=>[(r+u)*c-v*s*0,.12,(r+u)*s+v*c]);D.push({p:pts,c:SIL,a:.6})}
+  const pos=[[-.55,-.35],[.5,-.5],[.25,.5],[-.6,.55]];
+  pos.forEach(([x,z],i)=>{ring(D,x,T,z,.4,INK,.55,36,1,.85);
+    tooth(D,[x,-T*.85,z],1,0,.5,.42,.45,1,i%2?"m":"p",i===0?"#ffffff":SIL,i===0?.95:.45,4,8);
+    for(const s of [-1,1])D.push({p:[[x+s*.24,0,z],[x+s*.4,0,z]],c:INK,a:.6})});
+  return{D,crown:pos[0],T}})();
+function drawMill(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);
+  const tilt=.32*Math.sin(t*.45),tiltZ=.18*Math.sin(t*.31);
+  const P0=cam(W,H,{x:.5,y:.64,S:Math.min(W*.23,H*.14),ry:.35,rx:-.62});
+  const P=p=>P0(rotZ(rotX(p,tilt),tiltZ));
+  grid(ctx,P0,-1.6,5,.5);lines(ctx,MILL.D,P);
+  // траектория фрезы вокруг первой коронки
+  const [cx,cz]=MILL.crown;ctx.setLineDash([2,4]);ctx.beginPath();
+  for(let i=0;i<=80;i++){const a=i/80*TAU*2.2,r=.12+.2*i/80;const q=P([cx+r*Math.cos(a),MILL.T+.02,cz+r*Math.sin(a)*.85]);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}
+  ctx.strokeStyle="rgba(232,229,222,.45)";ctx.stroke();ctx.setLineDash([]);
+  // кончик фрезы в мировых координатах
+  const a=t*1.6,r=.12+.2*((Math.sin(t*.5)+1)/2),tip=rotZ(rotX([cx+r*Math.cos(a),MILL.T+.02,cz+r*Math.sin(a)*.85],tilt),tiltZ);
+  const T=[];cylinder(T,tip[0],tip[2],tip[1]+.02,tip[1]+.75,.035,.035,"#ffffff",.9,4);
+  const hel=[];for(let i=0;i<=40;i++){const s=i/40,an=s*TAU*4+t*8;hel.push([tip[0]+.04*Math.cos(an),tip[1]+.02+s*.5,tip[2]+.04*Math.sin(an)])}T.push({p:hel,c:"#ffffff",a:.7});
+  cylinder(T,tip[0],tip[2],tip[1]+.75,tip[1]+1.05,.06,.18,INK,.9,8);
+  cylinder(T,tip[0],tip[2],tip[1]+1.05,tip[1]+2.6,.32,.32,INK,.85,10);
+  ring(T,tip[0],tip[1]+1.5,tip[2],.32,SIL,.4);ring(T,tip[0],tip[1]+2.0,tip[2],.32,SIL,.4);
+  lines(ctx,T,P0);
+  // стружка
+  const tp=P0(tip);ctx.fillStyle="rgba(232,229,222,.9)";for(let i=0;i<10;i++){const k=(t*3+i*.37)%1,an=i*2.4+t*5;ctx.globalAlpha=1-k;ctx.fillRect(tp[0]+Math.cos(an)*k*26,tp[1]-Math.abs(Math.sin(an))*k*18+k*k*20,1.6,1.6)}ctx.globalAlpha=1;
+  // координаты станка
+  const x0=W-16;ctx.textAlign="right";
+  label(ctx,"X "+(tip[0]*10).toFixed(2).replace(".",",")+"   Y "+(tip[2]*10).toFixed(2).replace(".",","),x0,24);
+  label(ctx,"A "+Math.round(tilt*57)+"°   B "+Math.round(tiltZ*57)+"°   5 осей",x0,40,"rgba(232,229,222,.55)");
+  ctx.textAlign="left";
+}
+
+/* контроль и упаковка: проверка коронки, паспорт, коробка */
+const PACK=(()=>{const B=[];boxL(B,-1.2,-.9,-.8,1.2,0,.8,INK,.7);boxL(B,-1.05,-.55,-.65,1.05,0,.65,SIL,.25);
+  ring(B,0,0,0,.42,SIL,.35,36,1,.8);tooth(B,[0,-.05,0],1,0,.62,.55,.55,1,"m","#ffffff",.85,4,10);return B})();
+function drawPack(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);
+  const P=cam(W,H,{x:.5,y:.58,S:Math.min(W*.23,H*.14),ry:-.5+.18*Math.sin(t*.3),rx:-.5});
+  grid(ctx,P,-.9,5,.5);lines(ctx,PACK,P);
+  // крышка на петле по задней кромке
+  const open=(Math.sin(t*.6)+1)/2*1.9,L=[];
+  const lid=[[-1.2,0,-.8],[1.2,0,-.8],[1.2,0,.8],[-1.2,0,.8]].map(([x,y,z])=>{const dz=z+.8;return[x,dz*Math.sin(open),-.8+dz*Math.cos(open)]});
+  L.push({p:[...lid,lid[0]],c:INK,a:.75});const th=lid.map(p=>[p[0],p[1]+.08*Math.cos(open),p[2]-.08*Math.sin(open)]);L.push({p:[...th,th[0]],c:INK,a:.35});
+  for(let i=0;i<4;i++)L.push({p:[lid[i],th[i]],c:INK,a:.35});
+  lines(ctx,L,P);
+  // логотип на передней стенке
+  const f=P([0,-.7,.8]);ctx.textAlign="center";label(ctx,"ALIF LAB",f[0],f[1]+4,"rgba(232,229,222,.75)",11);
+  // паспорт изделия опускается в коробку
+  const k=(t*.25)%1,py=1.6-k*1.6,card=[[-.5,py,-.2],[.5,py,-.2],[.5,py+.04,.5],[-.5,py+.04,.5]];
+  ctx.globalAlpha=k<.85?1:(1-k)/.15;lines(ctx,[{p:[...card,card[0]],c:"#ffffff",a:.9}],P);const cp=P([0,py,.15]);label(ctx,"паспорт изделия",cp[0],cp[1]-8,"rgba(255,255,255,.85)",10);ctx.globalAlpha=1;ctx.textAlign="left";
+  // чек-лист контроля
+  const items=["Файлы и оттиски","Посадка 0,05 мм","Цвет A2 Vita"],step=Math.floor((t*.5)%4);
+  items.forEach((s,i)=>{const y=26+i*18,on=i<step;ctx.strokeStyle=on?"rgba(232,229,222,.9)":"rgba(232,229,222,.3)";ctx.strokeRect(W-150,y-9,10,10);
+    if(on){ctx.beginPath();ctx.moveTo(W-148,y-4);ctx.lineTo(W-145,y-1);ctx.lineTo(W-141,y-8);ctx.stroke()}
+    label(ctx,s,W-134,y,on?"rgba(232,229,222,.9)":"rgba(232,229,222,.4)")});
+}
+
+/* доставка: маршрут лаборатория → клиника */
+const DEL=(()=>{const L=[];boxL(L,-2.1,0,-1.4,-1.3,.9,-.7,INK,.7);boxL(L,1.2,0,.7,2.1,1.2,1.5,INK,.7);
+  for(let i=0;i<4;i++)L.push({p:[[1.2,.25+i*.25,1.5],[2.1,.25+i*.25,1.5]],c:INK,a:.18});
+  for(let i=0;i<3;i++)L.push({p:[[-2.1,.25+i*.25,-.7],[-1.3,.25+i*.25,-.7]],c:INK,a:.18});
+  const route=[[-1.7,0,-.55],[-1.7,0,.1],[0,0,.1],[0,0,1.1],[1.05,0,1.1]];return{L,route}})();
+function along(r,k){const seg=[];let tot=0;for(let i=1;i<r.length;i++){const d=Math.hypot(r[i][0]-r[i-1][0],r[i][2]-r[i-1][2]);seg.push(d);tot+=d}let s=k*tot;for(let i=0;i<seg.length;i++){if(s<=seg[i]){const u=s/seg[i];return[r[i][0]+(r[i+1][0]-r[i][0])*u,0,r[i][2]+(r[i+1][2]-r[i][2])*u]}s-=seg[i]}return r[r.length-1]}
+function drawDel(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);
+  const P=cam(W,H,{x:.5,y:.46,S:Math.min(W*.18,H*.12),ry:.65+.12*Math.sin(t*.25),rx:-.75});
+  grid(ctx,P,0,6,.5);lines(ctx,DEL.L,P);
+  ctx.setLineDash([3,5]);ctx.beginPath();DEL.route.forEach((p,i)=>{const q=P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.strokeStyle="rgba(232,229,222,.6)";ctx.stroke();ctx.setLineDash([]);
+  const k=(t*.12)%1,c=along(DEL.route,k),B=[];boxL(B,c[0]-.16,0,c[2]-.12,c[0]+.16,.2,c[2]+.12,"#ffffff",.95);lines(ctx,B,P);
+  const a=P([-1.7,1.05,-1.05]),b=P([1.65,1.35,1.1]);ctx.textAlign="center";label(ctx,"ALIF LAB",a[0],a[1]-6);label(ctx,"клиника",b[0],b[1]-6);ctx.textAlign="left";
+  const st=k<.12?"Заказ готов · фото-контроль отправлен":k<.92?"Курьер в пути · окно 15:00–17:00":"Доставлено в клинику";
+  label(ctx,st,16,H*.7,"rgba(232,229,222,.85)",12);
+}
+
+const cad=document.getElementById("cad"),mini=document.getElementById("mini"),mill=document.getElementById("mill"),pack=document.getElementById("pack"),deliv=document.getElementById("deliv");
+const c1=setup(cad),c2=setup(mini),c3=setup(mill),c4=setup(pack),c5=setup(deliv);
+const wave=document.getElementById("wave"),axis=document.getElementById("axis");
+function waveD(t){let d="";for(let x=0;x<=220;x+=4){const y=19+9*Math.sin(x*.06+t*2)*Math.sin(x*.013+t*.7)+3*Math.sin(x*.21-t*3);d+=(x?"L":"M")+x+" "+y.toFixed(1)}return d}
+const vis=new Map();const io=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)));[cad,mini,mill,pack,deliv].forEach(c=>{vis.set(c,true);io.observe(c)});
+const t0=performance.now();
+function frame(now){
+  const t=reduce?1.5:(now-t0)/1000;
+  if(vis.get(cad)&&!stage.classList.contains("has-video")){drawJaw(c1,cad,t);wave.setAttribute("d",waveD(t));axis.textContent=(2+.3*Math.sin(t)).toFixed(1).replace(".",",")+"°"}
+  if(vis.get(mini))drawCrown(c2,mini,t);
+  if(vis.get(mill))drawMill(c3,mill,t);
+  if(vis.get(pack))drawPack(c4,pack,t);
+  if(vis.get(deliv))drawDel(c5,deliv,t);
+  if(!reduce)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+
+/* ---------- графика поверх видео ---------- */
+{
+const vid=document.getElementById("heroVideo"),hud=document.getElementById("vhud"),stage=document.getElementById("stage");
+const S=[[.4,4.3,"sc1"],[4.7,8.25,"sc2"],[9.9,11.1,"sc3"]];
+const dims=[...document.querySelectorAll("#dimC .dl")],dimG=document.getElementById("dimC");
+const gB=document.getElementById("gBone"),gT=document.getElementById("gBite");
+const bone=t=>{let d="";for(let x=0;x<=200;x+=4){const y=46-34*Math.exp(-Math.pow((x-110-10*Math.sin(t))/38,2))-4*Math.exp(-Math.pow((x-40)/20,2));d+=(x?"L":"M")+x+" "+y.toFixed(1)}return d};
+const bite=t=>{let d="";for(let x=0;x<=200;x+=3){const y=25+14*Math.sin(x*.31+t*4)*Math.sin(x*.07+t)+5*Math.sin(x*.9-t*6);d+=(x?"L":"M")+x+" "+y.toFixed(1)}return d};
+function tick(){
+  if(stage.classList.contains("has-video")&&innerWidth>900){
+    const t=vid.currentTime||0;
+    for(const [a,b,c] of S){const on=t>=a&&t<=b;hud.querySelectorAll("."+c).forEach(e=>e.classList.toggle("on",on))}
+    const k=Math.max(0,Math.min(1,(t-4.8)/.9)),out=t>8.25||t<4.7;
+    dims.forEach((p,i)=>{const kk=Math.max(0,Math.min(1,k*1.6-i*.15));p.style.strokeDashoffset=out?900:900*(1-kk)});
+    dimG.classList.toggle("on",!out&&k>.6);
+    if(gB)gB.setAttribute("d",bone(t));if(gT)gT.setAttribute("d",bite(t));
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
 }
 </script>
 </body>
