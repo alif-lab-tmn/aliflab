@@ -5,20 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ALIF LAB — зуботехническая лаборатория</title>
 <meta name="description" content="Цифровая зуботехническая лаборатория полного цикла в Тюмени. CAD/CAM, цирконий, e.max. Срок 48–72 часа, паспорт изделия в каждом заказе.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/ralewe-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/kreadon-light.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* VOICE: эксперт-наставник — деловой, спокойный, инженерный; факты → сроки → ответственность.
    IDEA: технический чертёж и паспорт изделия — сайт ведёт себя как документация к коронке.
    PICTURE: линейный чертёж коронки с размерными линиями и допусками, 1.5px, как фирменная графика.
-   COLOUR and TYPE: антрацит #151515, графит #2F2F2F, светлый #EDEDED; Cormorant Garamond (антиква) + Manrope (гротеск).
+   COLOUR and TYPE: антрацит #151515, графит #2F2F2F, светлый #EDEDED; ZT Neue Ralewe (антиква) + Kreadon (гротеск), фирменные шрифты.
    LAYOUT: чередование тёмных и светлых полос во всю ширину, блоки как в Тильде, контент до 1240px. */
+@font-face{font-family:"ZT Neue Ralewe";src:url(fonts/ralewe-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"ZT Neue Ralewe";src:url(fonts/ralewe-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Kreadon;src:url(fonts/kreadon-light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Kreadon;src:url(fonts/kreadon-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Kreadon;src:url(fonts/kreadon-medium.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{color-scheme:dark;--black:#151515;--gray:#2F2F2F;--light:#EDEDED;--mid:#8a8a8a;--line:rgba(237,237,237,.16);--lineD:rgba(21,21,21,.14)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--black);color:var(--light);font:300 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+body{margin:0;background:var(--black);color:var(--light);font:300 17px/1.6 Kreadon,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"ZT Neue Ralewe",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(34px,4.4vw,52px)}
 p{margin:0}a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
@@ -26,7 +30,7 @@ p{margin:0}a{color:inherit}
 .light{background:var(--light);color:var(--black)}
 .gray{background:var(--gray)}
 .lead{color:var(--mid);max-width:620px;margin-top:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid var(--light);background:var(--light);color:var(--black);text-decoration:none;font:500 15px Manrope,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid var(--light);background:var(--light);color:var(--black);text-decoration:none;font:500 15px Kreadon,sans-serif;cursor:pointer;transition:background .2s,color .2s}
 .btn:hover{background:transparent;color:var(--light)}
 .btn.ghost{background:transparent;color:var(--light)}.btn.ghost:hover{background:var(--light);color:var(--black)}
 .light .btn{background:var(--black);color:var(--light);border-color:var(--black)}.light .btn:hover{background:transparent;color:var(--black)}
@@ -66,7 +70,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .draw svg{width:100%;height:100%;display:block}
 .draw .ln{fill:none;stroke:#EDEDED;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .draw .dim{fill:none;stroke:#8a8a8a;stroke-width:1}
-.draw text{fill:#bdbdbd;font:400 13px Manrope,sans-serif}
+.draw text{fill:#bdbdbd;font:400 13px Kreadon,sans-serif}
 .draw .path-anim{stroke-dasharray:1400;stroke-dashoffset:1400;animation:d 2.4s .2s ease-out forwards}
 @keyframes d{to{stroke-dashoffset:0}}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.draw{max-height:380px}}
@@ -118,7 +122,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .fact{padding:32px 24px 32px 0}
 .fact+.fact{border-left:1px solid var(--line);padding-left:24px}
-.fact b{display:block;font:400 clamp(36px,4vw,52px)/1 "Cormorant Garamond",serif;white-space:nowrap}
+.fact b{display:block;font:400 clamp(36px,4vw,52px)/1 "ZT Neue Ralewe",Georgia,serif;white-space:nowrap}
 .fact span{display:block;margin-top:10px;font-size:15px;color:var(--mid)}
 @media(max-width:760px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(3){border-left:0;padding-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
 </style>
@@ -173,7 +177,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .proc .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:56px;counter-reset:s}
 .step{position:relative;padding:28px 20px 0 0;border-top:1.5px solid var(--black)}
 .step::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border:1.5px solid var(--black);background:var(--light);border-radius:50%}
-.step b{display:block;font:400 25px/1.1 "Cormorant Garamond",serif}
+.step b{display:block;font:400 25px/1.1 "ZT Neue Ralewe",Georgia,serif}
 .step p{margin-top:10px;font-size:15px;color:#4a4a4a}
 .passport{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);margin-top:clamp(56px,7vw,96px);align-items:center}
 .pcard{background:#fff;border:1px solid var(--lineD);padding:28px 30px;font-size:15px;box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
@@ -222,11 +226,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <style>
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-top:40px;padding-bottom:6px;scrollbar-width:thin}
-.tab{flex:none;min-height:44px;padding:0 18px;background:transparent;border:1px solid var(--line);color:#cfcfcf;font:400 15px Manrope,sans-serif;cursor:pointer}
+.tab{flex:none;min-height:44px;padding:0 18px;background:transparent;border:1px solid var(--line);color:#cfcfcf;font:400 15px Kreadon,sans-serif;cursor:pointer}
 .tab[aria-selected=true]{background:var(--light);color:var(--black);border-color:var(--light)}
 .ptable{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px}
 .ptable td{padding:16px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
-.ptable td:last-child{text-align:right;white-space:nowrap;font:400 24px "Cormorant Garamond",serif;padding-left:24px}
+.ptable td:last-child{text-align:right;white-space:nowrap;font:400 24px "ZT Neue Ralewe",Georgia,serif;padding-left:24px}
 .ptable .cat{font-size:13px;color:var(--mid);display:block;margin-bottom:2px}
 .pnote{margin-top:22px;font-size:14px;color:var(--mid)}
 </style>
@@ -245,7 +249,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .qa img{width:100%;height:100%;max-height:600px;object-fit:cover;display:block}
 .qa ul{list-style:none;padding:0;margin:32px 0 0}
 .qa li{padding:20px 0;border-top:1px solid var(--lineD)}
-.qa li b{display:block;font:400 25px/1.15 "Cormorant Garamond",serif}
+.qa li b{display:block;font:400 25px/1.15 "ZT Neue Ralewe",Georgia,serif}
 .qa li span{display:block;margin-top:6px;font-size:15px;color:#4a4a4a}
 @media(max-width:860px){.qa .wrap{grid-template-columns:1fr}.qa img{max-height:380px}}
 </style>
@@ -269,14 +273,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .form label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:#b5b5b5}
 .form .full{grid-column:1/-1}
-.form input,.form select,.form textarea{font:400 16px Manrope,sans-serif;color:var(--light);background:transparent;border:0;border-bottom:1px solid #5a5a5a;padding:10px 0;min-height:44px;border-radius:0}
+.form input,.form select,.form textarea{font:400 16px Kreadon,sans-serif;color:var(--light);background:transparent;border:0;border-bottom:1px solid #5a5a5a;padding:10px 0;min-height:44px;border-radius:0}
 .form select option{background:var(--black)}
 .form textarea{resize:vertical;min-height:88px}
 .form input:focus,.form select:focus,.form textarea:focus{border-bottom-color:var(--light);outline:none}
 .form .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:12px}
 .form .hint{font-size:13px;color:var(--mid);max-width:320px}
 .offer{margin-top:32px;padding:24px;border:1px solid var(--line)}
-.offer b{font:400 24px "Cormorant Garamond",serif;display:block}
+.offer b{font:400 24px "ZT Neue Ralewe",Georgia,serif;display:block}
 .offer p{font-size:15px;color:#a8a8a8;margin-top:8px}
 @media(max-width:860px){.order .wrap{grid-template-columns:1fr}}
 @media(max-width:520px){.form{grid-template-columns:1fr}}
@@ -308,7 +312,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .ct .info{padding:clamp(56px,8vw,112px) max(5vw,16px);display:flex;flex-direction:column;gap:28px}
 .ct img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block}
 .ct dt{font-size:14px;color:#777}
-.ct dd{margin:4px 0 0;font:400 clamp(24px,2.4vw,30px)/1.2 "Cormorant Garamond",serif}
+.ct dd{margin:4px 0 0;font:400 clamp(24px,2.4vw,30px)/1.2 "ZT Neue Ralewe",Georgia,serif}
 .ct dd a{text-decoration:none}.ct dd a:hover{text-decoration:underline}
 .ct dl{margin:0;display:grid;gap:22px}
 @media(max-width:860px){.ct .wrap{grid-template-columns:1fr}.ct img{min-height:280px;max-height:360px}}
