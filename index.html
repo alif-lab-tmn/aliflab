@@ -22,8 +22,8 @@
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--deep);color:var(--light);font:300 17px/1.6 Kreadon,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Medeo Sans",Kreadon,sans-serif;font-weight:500;font-variation-settings:"opsz" 32;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(34px,4.4vw,56px);color:var(--bone)}
-h1{color:var(--bone)}
+h2{font-size:clamp(34px,4.4vw,56px);color:var(--light)}
+h1{color:var(--light)}
 p{margin:0}a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(64px,9vw,128px) max(5vw,16px)}
@@ -148,7 +148,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 max(5vw,16px);background:var(--deep)}
 .facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .fact{padding:34px 24px 34px 0}.fact+.fact{border-left:1px solid var(--line);padding-left:24px}
-.fact b{display:block;color:var(--bone);font:500 clamp(36px,4vw,54px)/1 "Medeo Sans",Kreadon,sans-serif;white-space:nowrap}
+.fact b{display:block;font:500 clamp(36px,4vw,54px)/1 "Medeo Sans",Kreadon,sans-serif;white-space:nowrap}
 .fact span{display:block;margin-top:10px;font-size:15px;color:var(--mid)}
 @media(max-width:760px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(3){border-left:0;padding-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
 </style>
@@ -164,11 +164,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <style>
 .reels{background:var(--black)}
 .reels .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
-.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:48px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+@media(min-width:901px){.reels .wrap{max-width:1600px}.reels .frame{aspect-ratio:4/5.6}}
 .frame{margin:0;position:relative;aspect-ratio:9/14;overflow:hidden;background:#101214;border:1px solid var(--line)}
 .frame img,.frame video,.frame canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;background:linear-gradient(0deg,rgba(13,14,15,.96) 30%,rgba(13,14,15,0));font-size:14px}
-.frame figcaption b{display:block;color:var(--bone);font:400 22px "Medeo Sans",Kreadon,sans-serif;margin-bottom:2px}
+.frame figcaption b{display:block;font:400 22px "Medeo Sans",Kreadon,sans-serif;margin-bottom:2px}
 .frame figcaption span{color:#a9adb0}
 .frame .n{position:absolute;top:14px;left:16px;font-size:13px;color:var(--mid)}
 .f-scan,.f-dark{background:radial-gradient(80% 60% at 50% 40%,#232323,#111213)}
@@ -217,20 +218,29 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </section>
 <style>
 .qa{background:var(--deep);padding-top:0}
-.qa .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--line)}
-.q{padding:28px 24px 8px 0}.q+.q{padding-left:24px;border-left:1px solid var(--line)}
-.q b{display:block;color:var(--bone);font:400 26px/1.15 "Medeo Sans",Kreadon,sans-serif}
+.qa .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center;margin-top:48px}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.q{padding:26px 24px 26px 0;border-bottom:1px solid var(--line)}.q:nth-child(2n){padding-left:24px;border-left:1px solid var(--line)}
+.q b{display:block;color:var(--light);font:500 23px/1.15 "Medeo Sans",Kreadon,sans-serif}
 .q span{display:block;margin-top:10px;font-size:15px;color:#a3a7aa}
-@media(max-width:900px){.qa .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.q:nth-child(3){border-left:0;padding-left:0}}
-@media(max-width:520px){.qa .wrap{grid-template-columns:1fr}.q,.q+.q{border-left:0;padding-left:0;border-bottom:1px solid var(--line);padding-bottom:24px}}
+.badges{margin:0;text-align:center}
+.badges img{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.badges figcaption{margin-top:14px;font-size:14px;color:var(--mid)}
+@media(max-width:900px){.qa .in{grid-template-columns:1fr}.badges img{max-width:380px}}
+@media(max-width:520px){.qgrid{grid-template-columns:1fr}.q:nth-child(2n){padding-left:0;border-left:0}}
 </style>
 <section class="band qa" id="quality">
-  <div class="wrap" style="display:block;margin-top:0;border:0"><h2>Контроль качества и гарантии</h2></div>
   <div class="wrap">
-    <div class="q"><b>3-ступенчатый контроль</b><span>Входной контроль файлов → контроль после обработки → финальная проверка посадки и цвета.</span></div>
-    <div class="q"><b>Бесплатная корректировка</b><span>Если изделие не соответствует ТЗ, переделываем без оплаты.</span></div>
-    <div class="q"><b>Сертифицированные материалы</b><span>Цирконий, e.max, PMMA — номер партии указан в паспорте.</span></div>
-    <div class="q"><b>Договор и NDA</b><span>Прозрачная прайс-матрица и отчётность для клиник.</span></div>
+    <h2>Контроль качества и гарантии</h2>
+    <div class="in">
+      <div class="qgrid">
+        <div class="q"><b>3-ступенчатый контроль</b><span>Входной контроль файлов → контроль после обработки → финальная проверка посадки и цвета.</span></div>
+        <div class="q"><b>Бесплатная корректировка</b><span>Если изделие не соответствует ТЗ, переделываем без оплаты.</span></div>
+        <div class="q"><b>Сертифицированные материалы</b><span>Цирконий, e.max, PMMA — номер партии указан в паспорте.</span></div>
+        <div class="q"><b>Договор и NDA</b><span>Прозрачная прайс-матрица и отчётность для клиник.</span></div>
+      </div>
+      <figure class="badges"><img src="badges.png" alt="Бейджи сотрудников ALIF LAB" loading="lazy"><figcaption>У каждого изделия — ответственный техник, его имя указано в паспорте</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -312,7 +322,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .offer{align-self:end;padding:28px;border:1px solid var(--line)}
 .cta2{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .order .hint{margin-top:18px;font-size:15px;color:var(--mid)}
-.offer b{color:var(--bone);font:400 24px "Medeo Sans",Kreadon,sans-serif;display:block}
+.offer b{font:400 24px "Medeo Sans",Kreadon,sans-serif;display:block}
 .offer p{font-size:15px;color:#a3a7aa;margin-top:8px}
 @media(max-width:860px){.order .wrap{grid-template-columns:1fr}}
 @media(max-width:520px){.form{grid-template-columns:1fr}}
@@ -334,12 +344,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <style>
 .ct{padding:0;background:var(--deep)}
-.ct .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.ct .info{padding:clamp(64px,9vw,128px) max(5vw,16px);display:flex;flex-direction:column;gap:28px}
+.ct .in{max-width:1240px;margin:0 auto}
+.ct{padding:0 max(5vw,16px)!important}
+.ct .info{padding:clamp(64px,8vw,112px) 0;display:flex;flex-direction:column;gap:40px}
 .ct img{width:100%;height:100%;min-height:440px;object-fit:cover;display:block}
-.ct dl{margin:0;display:grid;gap:22px}
-.ct dt{font-size:14px;color:var(--mid);letter-spacing:.02em}
-.ct dd{margin:6px 0 0;font:500 clamp(28px,3.4vw,44px)/1.1 "Medeo Sans",Kreadon,sans-serif;color:var(--bone)}
+.ct dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+@media(max-width:900px){.ct dl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.ct dl{grid-template-columns:1fr}}
+.ct dt{font:500 clamp(20px,1.8vw,24px)/1.2 "Medeo Sans",Kreadon,sans-serif;color:var(--bone)}
+.ct dd{margin:8px 0 0;font:300 17px/1.45 Kreadon,sans-serif;color:var(--light)}
 .ct dd a{text-decoration:none}.ct dd a:hover{text-decoration:underline}
 @media(max-width:860px){.ct .in{grid-template-columns:1fr}.ct img{min-height:280px;max-height:360px}}
 .foot{padding:36px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mid)}
@@ -357,7 +369,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <div><dt>Соцсети</dt><dd>@alif_lab</dd></div>
       </dl>
     </div>
-    <img src="facade-nosky.jpg" alt="Вывеска ALIF LAB на фасаде">
   </div>
 </section>
 <footer class="foot"><div class="wrap"><img src="logo-light.png" alt="ALIF LAB"><span>Зуботехническая лаборатория полного цикла · Тюмень</span><span>© <span id="yr">2026</span> ALIF LAB</span></div></footer>
@@ -529,7 +540,7 @@ function drawJaw(ctx,cv,t){
   const sy=-1.2+((Math.sin(t*.8)+1)/2)*2.4,l1=P([-2.8,sy,-.6]),l2=P([2.8,sy,-.6]);
   ctx.strokeStyle="rgba(201,204,206,.35)";ctx.setLineDash([3,6]);ctx.beginPath();ctx.moveTo(l1[0],l1[1]);ctx.lineTo(l2[0],l2[1]);ctx.stroke();ctx.setLineDash([]);
 }
-function drawCrown(ctx,cv,t){if(!CROWN)CROWN=buildCrown();const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);const P=cam(W,H,{x:.5,y:.42,S:Math.min(W*.3,H*.17),ry:t*.4,rx:-.35});grid(ctx,P,-1.4,5,.5);lines(ctx,CROWN,P)}
+function drawCrown(ctx,cv,t){if(!CROWN)CROWN=buildCrown();const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);const P=cam(W,H,{x:.5,y:.42,S:Math.min(W*.36,H*.2),ry:t*.4,rx:-.35});grid(ctx,P,-1.4,5,.5);lines(ctx,CROWN,P)}
 function drawDisc(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);const P=cam(W,H,{x:.5,y:.4,S:Math.min(W*.25,H*.16),ry:t*.15,rx:-.62});lines(ctx,DISC,P);
   // фреза
   const x=.45*Math.sin(t*1.1),z=.4*Math.cos(t*.7),top=P([x,1.6,z]),bot=P([x,.36,z]);
@@ -559,7 +570,7 @@ const MILL=(()=>{const D=[],R=1.45,T=.26;
   return{D,crown:pos[0],T}})();
 function drawMill(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);
   const tilt=.32*Math.sin(t*.45),tiltZ=.18*Math.sin(t*.31);
-  const P0=cam(W,H,{x:.5,y:.64,S:Math.min(W*.23,H*.14),ry:.35,rx:-.62});
+  const P0=cam(W,H,{x:.5,y:.62,S:Math.min(W*.29,H*.175),ry:.35,rx:-.62});
   const P=p=>P0(rotZ(rotX(p,tilt),tiltZ));
   grid(ctx,P0,-1.6,5,.5);lines(ctx,MILL.D,P);
   // траектория фрезы вокруг первой коронки
@@ -587,7 +598,7 @@ function drawMill(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRe
 const PACK=(()=>{const B=[];boxL(B,-1.2,-.9,-.8,1.2,0,.8,INK,.7);boxL(B,-1.05,-.55,-.65,1.05,0,.65,SIL,.25);
   ring(B,0,0,0,.42,SIL,.35,36,1,.8);tooth(B,[0,-.05,0],1,0,.62,.55,.55,1,"m","#ffffff",.85,4,10);return B})();
 function drawPack(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);
-  const P=cam(W,H,{x:.5,y:.58,S:Math.min(W*.23,H*.14),ry:-.5+.18*Math.sin(t*.3),rx:-.5});
+  const P=cam(W,H,{x:.5,y:.56,S:Math.min(W*.29,H*.175),ry:-.5+.18*Math.sin(t*.3),rx:-.5});
   grid(ctx,P,-.9,5,.5);lines(ctx,PACK,P);
   // крышка на петле по задней кромке
   const open=(Math.sin(t*.6)+1)/2*1.9,L=[];
@@ -614,7 +625,7 @@ const DEL=(()=>{const L=[];boxL(L,-2.1,0,-1.4,-1.3,.9,-.7,INK,.7);boxL(L,1.2,0,.
   const route=[[-1.7,0,-.55],[-1.7,0,.1],[0,0,.1],[0,0,1.1],[1.05,0,1.1]];return{L,route}})();
 function along(r,k){const seg=[];let tot=0;for(let i=1;i<r.length;i++){const d=Math.hypot(r[i][0]-r[i-1][0],r[i][2]-r[i-1][2]);seg.push(d);tot+=d}let s=k*tot;for(let i=0;i<seg.length;i++){if(s<=seg[i]){const u=s/seg[i];return[r[i][0]+(r[i+1][0]-r[i][0])*u,0,r[i][2]+(r[i+1][2]-r[i][2])*u]}s-=seg[i]}return r[r.length-1]}
 function drawDel(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);
-  const P=cam(W,H,{x:.5,y:.46,S:Math.min(W*.18,H*.12),ry:.65+.12*Math.sin(t*.25),rx:-.75});
+  const P=cam(W,H,{x:.5,y:.44,S:Math.min(W*.19,H*.14),ry:.65+.12*Math.sin(t*.25),rx:-.75});
   grid(ctx,P,0,6,.5);lines(ctx,DEL.L,P);
   ctx.setLineDash([3,5]);ctx.beginPath();DEL.route.forEach((p,i)=>{const q=P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.strokeStyle="rgba(232,229,222,.6)";ctx.stroke();ctx.setLineDash([]);
   const k=(t*.12)%1,c=along(DEL.route,k),B=[];boxL(B,c[0]-.16,0,c[2]-.12,c[0]+.16,.2,c[2]+.12,"#ffffff",.95);lines(ctx,B,P);
