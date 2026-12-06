@@ -22,7 +22,8 @@
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--deep);color:var(--light);font:300 17px/1.6 Kreadon,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Medeo Sans",Kreadon,sans-serif;font-weight:500;font-variation-settings:"opsz" 32;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(34px,4.4vw,56px)}
+h2{font-size:clamp(34px,4.4vw,56px);color:var(--bone)}
+h1{color:var(--bone)}
 p{margin:0}a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(64px,9vw,128px) max(5vw,16px)}
@@ -41,7 +42,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .top{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .top.on{background:rgba(13,14,15,.88);backdrop-filter:blur(10px);border-color:var(--line)}
 .top .in{display:flex;align-items:center;gap:28px;padding:16px max(5vw,16px)}
-.top img{height:22px;display:block}
+.top img{height:30px;display:block}
+@media(max-width:600px){.top img{height:27px}}
 .top nav{display:flex;gap:26px;margin-left:auto;flex-wrap:wrap}
 .top nav a{text-decoration:none;font-size:15px;color:#c9cbcd}.top nav a:hover{color:#fff}
 .top .btn{min-height:40px;padding:0 18px;font-size:14px}
@@ -51,7 +53,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="in">
     <a href="#hero" aria-label="ALIF LAB, наверх"><img src="logo-light.png" alt="ALIF LAB"></a>
     <nav aria-label="Разделы"><a href="#services">Услуги</a><a href="#process">Процесс</a><a href="#price">Прайс</a><a href="#quality">Гарантии</a><a href="#contacts">Контакты</a></nav>
-    <a class="btn" href="#order">Передать кейс</a>
   </div>
 </header>
 
@@ -167,13 +168,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .frame{margin:0;position:relative;aspect-ratio:9/14;overflow:hidden;background:#101214;border:1px solid var(--line)}
 .frame img,.frame video,.frame canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;background:linear-gradient(0deg,rgba(13,14,15,.96) 30%,rgba(13,14,15,0));font-size:14px}
-.frame figcaption b{display:block;font:400 22px "Medeo Sans",Kreadon,sans-serif;margin-bottom:2px}
+.frame figcaption b{display:block;color:var(--bone);font:400 22px "Medeo Sans",Kreadon,sans-serif;margin-bottom:2px}
 .frame figcaption span{color:#a9adb0}
 .frame .n{position:absolute;top:14px;left:16px;font-size:13px;color:var(--mid)}
 .f-scan,.f-dark{background:radial-gradient(80% 60% at 50% 40%,#232323,#111213)}
 .f-scan::after{content:"";position:absolute;left:0;right:0;height:2px;top:20%;background:linear-gradient(90deg,transparent,var(--ice),transparent);box-shadow:0 0 18px var(--ice);animation:scan 4s ease-in-out infinite alternate}
 @keyframes scan{to{top:72%}}
-@media(max-width:900px){.strip{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.frame{scroll-snap-align:start}}
+.swipe{display:none}
+@keyframes nudge{50%{transform:translateX(6px)}}
+@media(max-width:900px){.swipe{display:flex;gap:8px;align-items:center;margin:16px 0 0;color:var(--bone);font-size:15px}.swipe span{display:inline-block;animation:nudge 1.4s ease-in-out infinite;font-size:20px}.strip{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.frame{scroll-snap-align:start}}
 @media(max-width:520px){.strip{grid-template-columns:repeat(4,84%)}}
 </style>
 <section class="band reels" id="process">
@@ -187,18 +190,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <figure class="frame f-dark"><span class="n">Этап 3</span><canvas id="pack" aria-hidden="true"></canvas><figcaption><b>Контроль и упаковка</b><span>3 этапа контроля, паспорт изделия, фирменная коробка.</span></figcaption></figure>
       <figure class="frame f-dark"><span class="n">Этап 4</span><canvas id="deliv" aria-hidden="true"></canvas><figcaption><b>Доставка в клинику</b><span>Курьер «дверь в дверь» в согласованное окно, статус в мессенджере.</span></figcaption></figure>
     </div>
+    <p class="swipe" aria-hidden="true">Листайте вправо <span>→</span></p>
   </div>
 </section>
 
 <style>
 .svc .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
-.card{background:var(--deep);padding:34px 28px 36px;display:flex;flex-direction:column;gap:14px;min-height:270px;transition:background .3s}
+.card{background:var(--deep);padding:32px 28px 32px;display:flex;flex-direction:column;gap:14px;min-height:240px;transition:background .3s}
 .card:hover{background:#141414}
-.card svg{width:44px;height:44px;stroke:var(--bone);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.card h3{font-size:28px;margin-top:8px}
-.card p{font-size:15px;color:#a3a7aa}
+.card .hd{display:flex;align-items:center;gap:16px}
+.card svg{flex:none;width:48px;height:48px;stroke:var(--bone);stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card svg .f{fill:var(--bone);stroke:none}
+.card h3{font-size:clamp(22px,2vw,27px);margin:0}
+.card p{font-size:15px;color:var(--light);opacity:.92}
 .card h3{color:var(--bone)}
-.card .from{margin-top:auto;font:500 20px "Medeo Sans",Kreadon,sans-serif;white-space:nowrap;color:var(--light)}
+.card .from{margin-top:auto;font:500 17px "Medeo Sans",Kreadon,sans-serif;white-space:nowrap;color:var(--bone)}
 @media(max-width:900px){.svc .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.svc .grid{grid-template-columns:1fr}.card{min-height:0}}
 </style>
@@ -207,6 +213,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <h2>Услуги лаборатории</h2>
     <p class="lead">Коронки, виниры, работы на имплантах и All-on-4/6 — для частных врачей, клиник и лабораторий-партнёров.</p>
     <div class="grid" id="svcGrid"></div>
+  </div>
+</section>
+<style>
+.qa{background:var(--deep);padding-top:0}
+.qa .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--line)}
+.q{padding:28px 24px 8px 0}.q+.q{padding-left:24px;border-left:1px solid var(--line)}
+.q b{display:block;color:var(--bone);font:400 26px/1.15 "Medeo Sans",Kreadon,sans-serif}
+.q span{display:block;margin-top:10px;font-size:15px;color:#a3a7aa}
+@media(max-width:900px){.qa .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.q:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:520px){.qa .wrap{grid-template-columns:1fr}.q,.q+.q{border-left:0;padding-left:0;border-bottom:1px solid var(--line);padding-bottom:24px}}
+</style>
+<section class="band qa" id="quality">
+  <div class="wrap" style="display:block;margin-top:0;border:0"><h2>Контроль качества и гарантии</h2></div>
+  <div class="wrap">
+    <div class="q"><b>3-ступенчатый контроль</b><span>Входной контроль файлов → контроль после обработки → финальная проверка посадки и цвета.</span></div>
+    <div class="q"><b>Бесплатная корректировка</b><span>Если изделие не соответствует ТЗ, переделываем без оплаты.</span></div>
+    <div class="q"><b>Сертифицированные материалы</b><span>Цирконий, e.max, PMMA — номер партии указан в паспорте.</span></div>
+    <div class="q"><b>Договор и NDA</b><span>Прозрачная прайс-матрица и отчётность для клиник.</span></div>
   </div>
 </section>
 
@@ -257,10 +281,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <style>
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-top:40px;padding-bottom:6px;scrollbar-width:thin}
 .tab{flex:none;min-height:44px;padding:0 18px;background:transparent;border:1px solid var(--line);color:#c9cbcd;font:400 15px Kreadon,sans-serif;cursor:pointer}
-.tab[aria-selected=true]{background:var(--light);color:var(--black);border-color:var(--light)}
+.tab[aria-selected=true]{background:var(--bone);color:var(--boneink);border-color:var(--bone)}
 .ptable{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px}
 .ptable td{padding:17px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
-.ptable td:last-child{text-align:right;white-space:nowrap;color:var(--bone);font:400 24px "Medeo Sans",Kreadon,sans-serif;padding-left:24px}
+.ptable td:last-child{text-align:right;white-space:nowrap;color:var(--bone);font:500 19px "Medeo Sans",Kreadon,sans-serif;padding-left:24px}
 .pnote{margin-top:22px;font-size:14px;color:var(--mid)}
 </style>
 <section class="band" id="price">
@@ -273,24 +297,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 </section>
 
-<style>
-.qa{background:var(--black)}
-.qa .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--line)}
-.q{padding:28px 24px 8px 0}.q+.q{padding-left:24px;border-left:1px solid var(--line)}
-.q b{display:block;color:var(--bone);font:400 26px/1.15 "Medeo Sans",Kreadon,sans-serif}
-.q span{display:block;margin-top:10px;font-size:15px;color:#a3a7aa}
-@media(max-width:900px){.qa .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.q:nth-child(3){border-left:0;padding-left:0}}
-@media(max-width:520px){.qa .wrap{grid-template-columns:1fr}.q,.q+.q{border-left:0;padding-left:0;border-bottom:1px solid var(--line);padding-bottom:24px}}
-</style>
-<section class="band qa" id="quality">
-  <div class="wrap" style="display:block;margin-top:0;border:0"><h2>Контроль качества и гарантии</h2></div>
-  <div class="wrap">
-    <div class="q"><b>3-ступенчатый контроль</b><span>Входной контроль файлов → контроль после обработки → финальная проверка посадки и цвета.</span></div>
-    <div class="q"><b>Бесплатная корректировка</b><span>Если изделие не соответствует ТЗ, переделываем без оплаты.</span></div>
-    <div class="q"><b>Сертифицированные материалы</b><span>Цирконий, e.max, PMMA — номер партии указан в паспорте.</span></div>
-    <div class="q"><b>Договор и NDA</b><span>Прозрачная прайс-матрица и отчётность для клиник.</span></div>
-  </div>
-</section>
 
 <style>
 .order .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px)}
@@ -303,7 +309,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .form input:focus,.form select:focus,.form textarea:focus{border-bottom-color:var(--ice);outline:none}
 .form .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:12px}
 .form .hint{font-size:14px;color:var(--mid)}
-.offer{margin-top:32px;padding:24px;border:1px solid var(--line)}
+.offer{align-self:end;padding:28px;border:1px solid var(--line)}
+.cta2{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.order .hint{margin-top:18px;font-size:15px;color:var(--mid)}
 .offer b{color:var(--bone);font:400 24px "Medeo Sans",Kreadon,sans-serif;display:block}
 .offer p{font-size:15px;color:#a3a7aa;margin-top:8px}
 @media(max-width:860px){.order .wrap{grid-template-columns:1fr}}
@@ -313,28 +321,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="wrap">
     <div>
       <h2>Передать кейс или назначить тестовый заказ</h2>
-      <p class="lead">Заполните поля — сообщение откроется в WhatsApp уже готовым. Менеджер ответит, согласует срок и курьера.</p>
-      <div class="offer"><b>Тестовый заказ</b><p>Начните с одной работы: оцените посадку, цвет и сроки, прежде чем переводить к нам весь поток.</p></div>
+      <p class="lead">Нажмите кнопку — откроется чат с менеджером в Telegram, сообщение уже будет написано. Останется нажать «Отправить».</p>
+      <div class="cta2">
+        <a class="btn" id="tgBtn" href="#" target="_blank" rel="noopener">Написать менеджеру в Telegram</a>
+        <a class="btn ghost" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <p class="hint">или позвоните: <a href="tel:+79292638808">+7 (929) 263-88-08</a></p>
     </div>
-    <form class="form" id="form" novalidate>
-      <label>Имя<input id="fName" autocomplete="name" placeholder="Доктор Петров"></label>
-      <label>Клиника<input id="fClinic" autocomplete="organization" placeholder="Название клиники"></label>
-      <label>Телефон<input id="fPhone" type="tel" autocomplete="tel" placeholder="+7"></label>
-      <label>Вид работы<select id="fType"></select></label>
-      <label class="full">Комментарий<textarea id="fNote" placeholder="Зуб, оттенок, желаемый срок, адрес забора"></textarea></label>
-      <div class="row"><a class="btn" id="waBtn" href="https://wa.me/79292638808" target="_blank" rel="noopener">Отправить в WhatsApp</a><span class="hint">или позвоните: <a href="tel:+79292638808">+7 (929) 263-88-08</a></span></div>
-    </form>
+    <div class="offer"><b>Тестовый заказ</b><p>Начните с одной работы: оцените посадку, цвет и сроки, прежде чем переводить к нам весь поток.</p></div>
   </div>
 </section>
 
 <style>
-.ct{padding:0;background:var(--black)}
+.ct{padding:0;background:var(--deep)}
 .ct .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .ct .info{padding:clamp(64px,9vw,128px) max(5vw,16px);display:flex;flex-direction:column;gap:28px}
 .ct img{width:100%;height:100%;min-height:440px;object-fit:cover;display:block}
 .ct dl{margin:0;display:grid;gap:22px}
-.ct dt{font-size:14px;color:var(--mid)}
-.ct dd{margin:4px 0 0;font:400 clamp(24px,2.4vw,30px)/1.2 "Medeo Sans",Kreadon,sans-serif}
+.ct dt{font-size:14px;color:var(--mid);letter-spacing:.02em}
+.ct dd{margin:6px 0 0;font:500 clamp(28px,3.4vw,44px)/1.1 "Medeo Sans",Kreadon,sans-serif;color:var(--bone)}
 .ct dd a{text-decoration:none}.ct dd a:hover{text-decoration:underline}
 @media(max-width:860px){.ct .in{grid-template-columns:1fr}.ct img{min-height:280px;max-height:360px}}
 .foot{padding:36px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mid)}
@@ -348,10 +353,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <dl>
         <div><dt>Адрес</dt><dd><a href="https://yandex.ru/maps/?text=%D0%A2%D1%8E%D0%BC%D0%B5%D0%BD%D1%8C%2C%202-%D1%8F%20%D0%9C%D0%BE%D0%BB%D0%BE%D0%B4%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%2C%2012" target="_blank" rel="noopener">г. Тюмень, ул. 2-ая Молодежная, 12</a></dd></div>
         <div><dt>Телефон и WhatsApp</dt><dd><a href="tel:+79292638808">+7 (929) 263-88-08</a></dd></div>
+        <div><dt>Telegram</dt><dd><a id="tgLink" href="https://t.me/+79292638808" target="_blank" rel="noopener">Написать в Telegram</a></dd></div>
         <div><dt>Соцсети</dt><dd>@alif_lab</dd></div>
       </dl>
     </div>
-    <img src="facade.jpg" alt="Вывеска ALIF LAB на фасаде">
+    <img src="facade-nosky.jpg" alt="Вывеска ALIF LAB на фасаде">
   </div>
 </section>
 <footer class="foot"><div class="wrap"><img src="logo-light.png" alt="ALIF LAB"><span>Зуботехническая лаборатория полного цикла · Тюмень</span><span>© <span id="yr">2026</span> ALIF LAB</span></div></footer>
@@ -374,12 +380,12 @@ const PRICE=[
 ];
 const fmt=n=>n.toLocaleString("ru-RU")+" ₽";
 const icon={
- crown:'<path d="M8 12c0-4 3-5 5-4l3 1 3-1c2-1 5 0 5 4 0 6-2 8-3 12l-1 6c-1 2-3 2-3 0l-1-5-1 5c0 2-2 2-3 0l-1-6C10 20 8 18 8 12Z"/>',
- veneer:'<path d="M12 6c4-1 10-1 12 2l-2 22c-3 2-7 2-9 0Z"/><path d="M16 10v16"/>',
- implant:'<path d="M12 6h16M14 6c0 3 2 4 6 4s6-1 6-4"/><path d="M17 10h6l-1 4h-4ZM17 14h6M18 18h4M18.5 22h3M19 26h2l-1 4Z"/>',
- bridge:'<path d="M4 14h32M6 14v8c0 3 2 4 4 4M18 14v8c0 3 2 4 2 4s2-1 2-4v-8M34 14v8c0 3-2 4-4 4"/><path d="M4 10h32"/>',
- guard:'<path d="M6 12c0 10 6 16 14 16s14-6 14-16"/><path d="M10 12c0 7 4 12 10 12s10-5 10-12"/>',
- model:'<rect x="6" y="20" width="28" height="10" rx="2"/><path d="M10 20v-6c0-2 4-2 4 0v6M18 20v-8c0-2 4-2 4 0v8M26 20v-6c0-2 4-2 4 0v6"/>'
+ crown:'<path d="M10 15c0-4.6 2.8-6.8 5.6-6.8 1.8 0 2.8.9 3.8 1.7.4.3.8.3 1.2 0 1-.8 2-1.7 3.8-1.7 2.8 0 5.6 2.2 5.6 6.8 0 3.4-1.1 5.6-1.8 8.4l-1.3 6.4c-.4 2-2.8 2-3.2.2l-1.3-5.6c-.3-1.4-2.4-1.4-2.7 0l-1.3 5.6c-.4 1.8-2.8 1.8-3.2-.2l-1.3-6.4C11.1 20.6 10 18.4 10 15Z"/><path d="M14 13.5c1.6 1 3.4 1 5 0M21 13.5c1.6 1 3.4 1 5 0" opacity=".6"/>',
+ veneer:'<path d="M13 7.5c3.6-1.6 10.4-1.6 14 0 1.2 6-.4 17-2.6 24-.6 1.8-8.2 1.8-8.8 0C13.4 24.5 11.8 13.5 13 7.5Z"/><path d="M17 11c-.4 5 .4 11 1.6 16" opacity=".6"/><path d="M11 9.5c-1.5 7 .3 16 2.8 22.5" opacity=".35"/>',
+ implant:'<path d="M13 9.5c0-3 2.2-4.5 4.2-4.5 1.2 0 2 .6 2.8 1.1.8-.5 1.6-1.1 2.8-1.1 2 0 4.2 1.5 4.2 4.5 0 2.4-.8 3.8-1.4 5.5H14.4c-.6-1.7-1.4-3.1-1.4-5.5Z"/><path d="M16 15h8v3h-8z"/><path d="M16.5 18h7l-.8 12.5c-.2 2-5.2 2-5.4 0Z"/><path d="M16.3 21.5h7.4M16.5 24.5h7M16.8 27.5h6.4" opacity=".7"/>',
+ bridge:'<path d="M5 13.5c4-3 26-3 30 0"/><path d="M6 13.5v3.5c0 1.2 1 2 2.2 2h23.6c1.2 0 2.2-.8 2.2-2v-3.5"/><path d="M10 19v8l1 3M17 19v9.5l.8 2.5M23 19v9.5l-.8 2.5M30 19v8l-1 3"/><path d="M9 23h2M16 24h2M22 24h2M29 23h2" opacity=".6"/>',
+ guard:'<path d="M6 11c0 11 6.5 18 14 18s14-7 14-18"/><path d="M10.5 11c0 7.5 4.3 12.5 9.5 12.5s9.5-5 9.5-12.5"/><path d="M6 11h4.5M29.5 11H34" />',
+ model:'<path d="M5 28h30v4H5z"/><path d="M7 28c0-3 2-5 4.5-5h17c2.5 0 4.5 2 4.5 5"/><path d="M11 23v-5c0-1.8 3-1.8 3 0v5M16 23v-7c0-2 3.2-2 3.2 0v7M21 23v-7c0-2 3.2-2 3.2 0v7M26.2 23v-5c0-1.8 3-1.8 3 0v5"/>'
 };
 const SVC=[
  ["crown","Коронки из циркония и e.max","В полную анатомию или с нанесением керамики, в том числе на имплантах. Есть бюджетная линейка STC.",3500],
@@ -389,7 +395,7 @@ const SVC=[
  ["guard","Каппы и сплинты","Защитные каппы при бруксизме, каппы для отбеливания, депрограмматор Коиса.",3000],
  ["model","Модели и планирование","Принтованные модели, цифровое планирование, восковое моделирование, PMMA-временные.",500]
 ];
-document.getElementById("svcGrid").innerHTML=SVC.map(([i,t,d,p])=>`<article class="card"><svg viewBox="0 0 40 40" aria-hidden="true">${icon[i]}</svg><h3>${t}</h3><p>${d}</p><span class="from">от ${fmt(p)}</span></article>`).join("");
+document.getElementById("svcGrid").innerHTML=SVC.map(([i,t,d,p])=>`<article class="card"><div class="hd"><svg viewBox="0 0 40 40" aria-hidden="true">${icon[i]}</svg><h3>${t}</h3></div><p>${d}</p><span class="from">от ${fmt(p)}</span></article>`).join("");
 
 /* ---------- прайс ---------- */
 const tabs=document.getElementById("tabs"),tb=document.getElementById("ptbody");
@@ -399,14 +405,11 @@ tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)show(+b.
 tabs.addEventListener("keydown",e=>{const cur=[...tabs.children].findIndex(b=>b.getAttribute("aria-selected")==="true");let n=cur;if(e.key==="ArrowRight")n=Math.min(cur+1,PRICE.length-1);else if(e.key==="ArrowLeft")n=Math.max(cur-1,0);else return;e.preventDefault();show(n);tabs.children[n].focus();tabs.children[n].scrollIntoView({block:"nearest",inline:"nearest"})});
 show(0);
 
-/* ---------- форма → WhatsApp ---------- */
-const sel=document.getElementById("fType");
-sel.innerHTML=['Выберите вид работы',...SVC.map(s=>s[1]),'Тестовый заказ','Другое'].map((t,i)=>`<option${i?'':' value=""'}>${t}</option>`).join("");
-const ids=["fName","fClinic","fPhone","fType","fNote"],wa=document.getElementById("waBtn");
-const labels={fName:"Имя",fClinic:"Клиника",fPhone:"Телефон",fType:"Вид работы",fNote:"Комментарий"};
-function upd(){const l=["Здравствуйте! Заявка с сайта ALIF LAB."];for(const id of ids){const v=document.getElementById(id).value.trim();if(v)l.push(labels[id]+": "+v)}wa.href="https://wa.me/79292638808?text="+encodeURIComponent(l.join("\n"))}
-ids.forEach(id=>document.getElementById(id).addEventListener("input",upd));
-document.getElementById("form").addEventListener("submit",e=>e.preventDefault());upd();
+/* ---------- Telegram / WhatsApp с готовым сообщением ---------- */
+const TG="+79292638808"; // заменить на @username менеджера, если есть
+const MSG="Здравствуйте! Пишу с сайта ALIF LAB. Хочу передать кейс / назначить тестовый заказ.";
+document.getElementById("tgBtn").href="https://t.me/"+TG+"?text="+encodeURIComponent(MSG);
+document.getElementById("waBtn").href="https://wa.me/79292638808?text="+encodeURIComponent(MSG);
 document.getElementById("yr").textContent=new Date().getFullYear();
 
 /* ---------- шапка ---------- */
