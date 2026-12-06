@@ -417,6 +417,12 @@ const onScroll=()=>top.classList.toggle("on",scrollY>40);addEventListener("scrol
 const stage=document.getElementById("stage"),vid=document.getElementById("heroVideo");
 vid.addEventListener("loadeddata",()=>{stage.classList.add("has-video");vid.play().catch(()=>{})});
 vid.addEventListener("error",()=>vid.remove());
+vid.muted=true;vid.loop=true;
+const replay=()=>{try{vid.currentTime=0}catch(e){}vid.play().catch(()=>{})};
+vid.addEventListener("ended",replay);
+vid.addEventListener("timeupdate",()=>{if(vid.duration&&vid.currentTime>vid.duration-.15)replay()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&vid.paused)vid.play().catch(()=>{})});
+addEventListener("touchstart",()=>{if(vid.paused)vid.play().catch(()=>{})},{once:true,passive:true});
 
 /* ---------- 3D в стиле CAD: челюсть, коронка на импланте, диск фрезеровки ---------- */
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
