@@ -202,50 +202,46 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <style>
 .svc{position:relative;overflow:hidden}
-.stage2{position:relative;margin-top:44px;height:clamp(560px,46vw,660px);border:1px solid var(--line);background:radial-gradient(60% 70% at 50% -10%,rgba(216,205,182,.16),rgba(216,205,182,0) 70%),linear-gradient(180deg,#121212,#0b0c0d);overflow:hidden}
+.stage2{position:relative;margin-top:44px;height:clamp(600px,48vw,680px);border:1px solid var(--line);border-radius:24px;background:radial-gradient(60% 70% at 50% -10%,rgba(216,205,182,.16),rgba(216,205,182,0) 70%),linear-gradient(180deg,#121212,#0b0c0d);overflow:hidden}
 .stage2::before{content:"";position:absolute;left:50%;top:-10%;width:34%;height:100%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(236,228,210,.22),rgba(236,228,210,.06) 55%,rgba(236,228,210,0));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:blur(18px);pointer-events:none}
 .floor{position:absolute;left:-30%;right:-30%;bottom:-6%;height:46%;background-image:linear-gradient(rgba(237,237,237,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(237,237,237,.07) 1px,transparent 1px);background-size:64px 64px;transform:perspective(600px) rotateX(64deg);transform-origin:50% 100%;mask-image:linear-gradient(180deg,transparent,#000 60%);pointer-events:none}
 .snav{position:absolute;left:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3}
-.snav button{position:relative;width:52px;height:52px;display:grid;place-items:center;border:1px solid rgba(237,237,237,.14);background:rgba(20,20,20,.6);cursor:pointer;transition:background .3s,border-color .3s}
+.snav button{position:relative;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);backdrop-filter:blur(8px);cursor:pointer;transition:background .3s,border-color .3s}
 .snav button svg{width:28px;height:28px;stroke:var(--bone);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
 .snav button[aria-selected=true]{background:var(--bone);border-color:var(--bone)}
 .snav button[aria-selected=true] svg{stroke:var(--boneink)}
-.snav button span{position:absolute;left:64px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:13px;color:var(--light);padding:6px 10px;border:1px solid rgba(237,237,237,.16);background:rgba(13,14,15,.7);opacity:0;pointer-events:none;transition:opacity .3s}
+.snav button span{position:absolute;left:64px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:13px;color:var(--light);padding:6px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(13,14,15,.7);opacity:0;pointer-events:none;transition:opacity .3s}
 .snav button:hover span,.snav button:focus-visible span{opacity:1}
-.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:1400px}
-.glass{position:absolute;background:linear-gradient(180deg,rgba(40,40,40,.55),rgba(20,20,20,.6));border:1px solid rgba(237,237,237,.12);backdrop-filter:blur(8px);transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .7s}
-.side{width:21%;height:60%;top:19%;padding:22px;display:flex;flex-direction:column;gap:12px;opacity:.38;cursor:pointer;filter:blur(.4px)}
-.side.l{left:17%;transform:rotateY(34deg)}.side.r{right:6%;transform:rotateY(-34deg)}
-.side svg{width:30px;height:30px;stroke:var(--bone);stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.side b{font:500 17px/1.2 "Medeo Sans",Kreadon,sans-serif;color:var(--light)}
-.side small{font-size:12px;color:var(--mid);line-height:1.5}
-.side:hover{opacity:.7;filter:none}
-.main{position:relative;width:min(38%,440px);min-height:76%;padding:30px 32px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;z-index:2;background:linear-gradient(180deg,rgba(48,46,42,.5),rgba(18,18,18,.75))}
-.br{position:absolute;width:16px;height:16px;border-color:rgba(237,237,237,.55);border-style:solid;border-width:0}
-.br.tl{left:-8px;top:-8px;border-left-width:1px;border-top-width:1px}.br.tr{right:-8px;top:-8px;border-right-width:1px;border-top-width:1px}
-.br.bl{left:-8px;bottom:-8px;border-left-width:1px;border-bottom-width:1px}.br.bri{right:-8px;bottom:-8px;border-right-width:1px;border-bottom-width:1px}
-.main .num{align-self:stretch;display:flex;justify-content:space-between;font-size:12px;color:var(--mid)}
-.main .ico{width:112px;height:112px;margin:10px 0 4px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(216,205,182,.2),rgba(216,205,182,0) 70%);border:1px solid rgba(216,205,182,.3)}
-.main .ico svg{width:62px;height:62px;stroke:var(--bone);stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.main h3{font-size:clamp(24px,2.2vw,30px);color:var(--bone);margin:0}
-.main p{font-size:15px;color:var(--light);opacity:.9;max-width:34ch}
-.main .price{margin-top:auto;font:500 18px "Medeo Sans",Kreadon,sans-serif;color:var(--bone)}
-.main .btn{min-height:44px;font-size:14px}
-.main .swap{display:contents}
-.main.fade .swap>*{animation:sw .6s cubic-bezier(.2,.7,.2,1)}
-@keyframes sw{from{opacity:0;transform:translateY(10px)}}
+.scene{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 40%}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.7,.2,1)}
+.rcard{--cw:330px;--ch:440px;position:absolute;left:calc(var(--cw)/-2);top:calc(var(--ch)/-2);width:var(--cw);height:var(--ch);padding:26px 26px 24px;border-radius:22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;
+ background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 60px -30px rgba(0,0,0,.8);backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px);
+ cursor:pointer;transition:opacity .9s,filter .9s;backface-visibility:hidden}
+.rcard .num{align-self:stretch;display:flex;justify-content:space-between;font-size:12px;color:var(--mid)}
+.rcard .ico{flex:none;aspect-ratio:1;width:104px;height:104px;margin:8px 0 2px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(216,205,182,.22),rgba(216,205,182,0) 70%);border:1px solid rgba(216,205,182,.3)}
+.rcard .ico svg{width:58px;height:58px;stroke:var(--bone);stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rcard h3{font-size:clamp(22px,2vw,27px);color:var(--bone);margin:0}
+.rcard p{font-size:14.5px;color:var(--light);opacity:.88}
+.rcard .price{margin-top:auto;font:500 18px "Medeo Sans",Kreadon,sans-serif;color:var(--bone)}
+.rcard .btn{min-height:42px;font-size:14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .5s}
+.rcard.front{cursor:default}.rcard.front .btn{opacity:1;pointer-events:auto}
+.frame-br{position:absolute;left:50%;top:50%;width:400px;height:500px;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
+.frame-br i{position:absolute;width:18px;height:18px;border:0 solid rgba(237,237,237,.5)}
+.frame-br i:nth-child(1){left:0;top:0;border-left-width:1px;border-top-width:1px}.frame-br i:nth-child(2){right:0;top:0;border-right-width:1px;border-top-width:1px}
+.frame-br i:nth-child(3){left:0;bottom:0;border-left-width:1px;border-bottom-width:1px}.frame-br i:nth-child(4){right:0;bottom:0;border-right-width:1px;border-bottom-width:1px}
 .hud2{position:absolute;font-size:12px;color:var(--mid);z-index:3;line-height:1.5}
 .hud2.bl{left:24px;bottom:20px}.hud2.br2{right:24px;bottom:20px;display:flex;gap:28px;text-align:left}
 .hud2.br2 b{display:block;font:500 20px "Medeo Sans",Kreadon,sans-serif;color:var(--light)}
 .dots{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
 .dots i{width:22px;height:2px;background:rgba(237,237,237,.25);transition:background .3s}.dots i.on{background:var(--bone)}
-@media(max-width:1100px){.side{display:none}.main{width:min(56%,460px)}}
 @media(max-width:760px){
-.stage2{height:auto;padding:84px 16px 92px}
+.stage2{height:620px}
 .snav{left:0;right:0;top:16px;transform:none;flex-direction:row;overflow-x:auto;padding:0 16px;scrollbar-width:none}
 .snav button{flex:none;width:46px;height:46px}.snav button span{display:none}
-.scene{position:relative;inset:auto;display:block}
-.main{width:100%;min-height:0}
+.scene{top:60px;bottom:70px}
+.rcard{--cw:260px;--ch:400px;padding:22px 20px}
+.rcard .ico{width:84px;height:84px}.rcard .ico svg{width:48px;height:48px}
+.frame-br{display:none}
 .hud2.bl{display:none}.hud2.br2{left:16px;right:16px;bottom:16px;justify-content:space-between;gap:12px}.hud2.br2 b{font-size:16px}
 .dots{display:none}}
 </style>
@@ -256,14 +252,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div class="stage2" id="stage2">
       <div class="floor" aria-hidden="true"></div>
       <div class="snav" role="tablist" aria-label="Услуги" id="snav"></div>
-      <div class="scene">
-        <div class="glass side l" id="sideL" aria-hidden="true"></div>
-        <article class="glass main" id="smain" aria-live="polite">
-          <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br bri"></span>
-          <div class="swap" id="sswap"></div>
-        </article>
-        <div class="glass side r" id="sideR" aria-hidden="true"></div>
-      </div>
+      <div class="scene"><div class="ring" id="ring"></div></div>
+      <div class="frame-br" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="dots" id="sdots" aria-hidden="true"></div>
       <div class="hud2 bl" aria-hidden="true">57.15° N · 65.53° E<br>Тюмень, ул. 2-ая Молодежная, 12</div>
       <div class="hud2 br2"><div>Срок<b>48–72 ч</b></div><div>Rush<b>24 ч</b></div><div>Контроль<b>3 этапа</b></div></div>
@@ -460,25 +450,27 @@ const SVC=[
  ["guard","Каппы и сплинты","Защитные каппы при бруксизме, каппы для отбеливания, депрограмматор Коиса.",3000],
  ["model","Модели и планирование","Принтованные модели, цифровое планирование, восковое моделирование, PMMA-временные.",500]
 ];
-/* ---------- услуги: сцена ---------- */
-const snav=document.getElementById("snav"),sswap=document.getElementById("sswap"),smain=document.getElementById("smain"),sideL=document.getElementById("sideL"),sideR=document.getElementById("sideR"),sdots=document.getElementById("sdots");
+/* ---------- услуги: карусель по кругу ---------- */
+const snav=document.getElementById("snav"),sring=document.getElementById("ring"),sdots=document.getElementById("sdots"),N=SVC.length,STEP=360/N;
 const ic=i=>`<svg viewBox="0 0 40 40" aria-hidden="true">${icon[i]}</svg>`;
 snav.innerHTML=SVC.map(([i,t],k)=>`<button role="tab" aria-selected="${k===0}" aria-label="${t}" data-k="${k}">${ic(i)}<span>${t}</span></button>`).join("");
 sdots.innerHTML=SVC.map(()=>"<i></i>").join("");
-const sideHTML=k=>{const [i,t,d]=SVC[k];return `${ic(i)}<b>${t}</b><small>${d}</small>`};
-let cur=-1,auto=true;
-function showS(k){if(k===cur)return;cur=k;const [i,t,d,p]=SVC[k];
-  sswap.innerHTML=`<div class="num"><span>Услуга ${String(k+1).padStart(2,"0")} / ${String(SVC.length).padStart(2,"0")}</span><span>ALIF LAB</span></div><div class="ico">${ic(i)}</div><h3>${t}</h3><p>${d}</p><span class="price">от ${fmt(p)}</span><a class="btn" href="#order">Передать кейс</a>`;
-  smain.classList.remove("fade");void smain.offsetWidth;smain.classList.add("fade");
-  sideL.innerHTML=sideHTML((k+SVC.length-1)%SVC.length);sideR.innerHTML=sideHTML((k+1)%SVC.length);
-  [...snav.children].forEach((b,j)=>b.setAttribute("aria-selected",j===k));[...sdots.children].forEach((d,j)=>d.classList.toggle("on",j===k));}
+sring.innerHTML=SVC.map(([i,t,d,p],k)=>`<article class="rcard" data-k="${k}"><div class="num"><span>Услуга ${String(k+1).padStart(2,"0")} / ${String(N).padStart(2,"0")}</span><span>ALIF LAB</span></div><div class="ico">${ic(i)}</div><h3>${t}</h3><p>${d}</p><span class="price">от ${fmt(p)}</span><a class="btn" href="#order" tabindex="-1">Передать кейс</a></article>`).join("");
+const cards=[...sring.children];let cur=0,ang=0,auto=true;
+const radius=()=>innerWidth<760?300:Math.min(520,Math.max(400,innerWidth*.3));
+function layout(){const r=radius();cards.forEach((c,k)=>c.style.transform=`rotateY(${k*STEP}deg) translateZ(${r}px)`);sring.style.transform=`translateZ(${-r}px) rotateY(${ang}deg)`}
+function paint(){cards.forEach((c,k)=>{let d=((k-cur)%N+N)%N;d=Math.min(d,N-d);c.classList.toggle("front",d===0);c.style.opacity=[1,.5,.16,.06][d]??.06;c.style.filter=d?`blur(${d*.8}px)`:"none";c.querySelector(".btn").tabIndex=d?-1:0});
+  [...snav.children].forEach((b,j)=>b.setAttribute("aria-selected",j===cur));[...sdots.children].forEach((x,j)=>x.classList.toggle("on",j===cur))}
+function showS(k){let diff=((k-cur)%N+N)%N;if(diff>N/2)diff-=N;ang-=diff*STEP;cur=k;layout();paint()}
 snav.addEventListener("click",e=>{const b=e.target.closest("button");if(b){auto=false;showS(+b.dataset.k)}});
-snav.addEventListener("keydown",e=>{let n=cur;if(e.key==="ArrowDown"||e.key==="ArrowRight")n=(cur+1)%SVC.length;else if(e.key==="ArrowUp"||e.key==="ArrowLeft")n=(cur+SVC.length-1)%SVC.length;else return;e.preventDefault();auto=false;showS(n);snav.children[n].focus()});
-sideL.addEventListener("click",()=>{auto=false;showS((cur+SVC.length-1)%SVC.length)});
-sideR.addEventListener("click",()=>{auto=false;showS((cur+1)%SVC.length)});
-document.getElementById("stage2").addEventListener("pointerenter",()=>auto=false);
-showS(0);
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(auto&&!document.hidden)showS((cur+1)%SVC.length)},6000);
+snav.addEventListener("keydown",e=>{let n=cur;if(e.key==="ArrowDown"||e.key==="ArrowRight")n=(cur+1)%N;else if(e.key==="ArrowUp"||e.key==="ArrowLeft")n=(cur+N-1)%N;else return;e.preventDefault();auto=false;showS(n);snav.children[n].focus()});
+sring.addEventListener("click",e=>{const c=e.target.closest(".rcard");if(c&&!c.classList.contains("front")){e.preventDefault();auto=false;showS(+c.dataset.k)}});
+let sx=null;const st2=document.getElementById("stage2");
+st2.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")auto=false});
+st2.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+st2.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){auto=false;showS((cur+(dx<0?1:N-1))%N)}});
+addEventListener("resize",layout);layout();paint();
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(auto&&!document.hidden)showS((cur+1)%N)},5000);
 
 /* ---------- прайс ---------- */
 const tabs=document.getElementById("tabs"),tb=document.getElementById("ptbody");
