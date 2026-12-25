@@ -656,6 +656,15 @@ function rotZ(p,a){const c=Math.cos(a),s=Math.sin(a);return[p[0]*c-p[1]*s,p[0]*s
 function ring(L,cx,cy,cz,r,col,a,n=40,sx=1,sz=1){const p=[];for(let i=0;i<=n;i++){const t=i/n*TAU;p.push([cx+r*Math.cos(t)*sx,cy,cz+r*Math.sin(t)*sz])}L.push({p,c:col,a})}
 function cylinder(L,cx,cz,y0,y1,r0,r1,col,a,n=6){for(let k=0;k<=1;k++)ring(L,cx,k?y1:y0,cz,k?r1:r0,col,a);for(let i=0;i<n;i++){const t=i/n*TAU;L.push({p:[[cx+r0*Math.cos(t),y0,cz+r0*Math.sin(t)],[cx+r1*Math.cos(t),y1,cz+r1*Math.sin(t)]],c:col,a:a*.6})}}
 function boxL(L,x0,y0,z0,x1,y1,z1,col,a){const v=[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]];[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>L.push({p:[v[i],v[j]],c:col,a}))}
+const RT=new Float32Array(16384).map(()=>Math.random()),AS=new Map();
+function asm(cv){const now=performance.now();let s=AS.get(cv);if(!s||now-s.l>600){s={s:now,l:now};AS.set(cv,s)}s.l=now;return reduce?99:(now-s.s)/1000}
+function dots(ctx,L,P,ta,sp,k=0){const ez=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3),W=ctx.canvas.clientWidth,H=ctx.canvas.clientHeight;ctx.globalCompositeOperation="lighter";ctx.fillStyle="#ece8df";
+  for(const l of L){const br=l.c==="#ffffff"||l.a>.8,al=Math.min(1,.35+l.a*.75);for(let i=1;i<l.p.length;i++){const a=l.p[i-1],b=l.p[i],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])/sp));
+    for(let j=0;j<n;j++){const r1=RT[k&16383],r2=RT[(k+5471)&16383],r3=RT[(k+9973)&16383],r4=RT[(k+12011)&16383];k++;const u=(j+r4)/n;
+      let x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u,z=a[2]+(b[2]-a[2])*u;const g=ez((ta-(r2*.8+Math.max(0,y+1.5)*.2))/2);
+      if(g<1){x=(r1-.5)*6+(x-(r1-.5)*6)*g;y=(r2-.3)*5+(y-(r2-.3)*5)*g;z=(r3-.5)*6+(z-(r3-.5)*6)*g}
+      const q=P([x,y,z]);if(q[0]<-2||q[0]>W+2||q[1]<-2||q[1]>H+2)continue;ctx.globalAlpha=al*(.55+.45*g);const sz=br?1.6:1.2;ctx.fillRect(q[0],q[1],sz,sz)}}}
+  ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";return k}
 function label(ctx,txt,x,y,col="rgba(232,229,222,.8)",size=11){ctx.fillStyle=col;ctx.font=size+"px Kreadon, sans-serif";ctx.fillText(txt,x,y)}
 
 /* фрезеровка: диск в держателе, коронки на коннекторах, шпиндель с фрезой */
@@ -669,11 +678,11 @@ const MILL=(()=>{const D=[],R=1.45,T=.26;
     tooth(D,[x,-T*.85,z],1,0,.5,.42,.45,1,i%2?"m":"p",i===0?"#ffffff":SIL,i===0?.95:.45,4,8);
     for(const s of [-1,1])D.push({p:[[x+s*.24,0,z],[x+s*.4,0,z]],c:INK,a:.6})});
   return{D,crown:pos[0],T}})();
-function drawMill(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);
+function drawMill(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);const ta=asm(cv);
   const tilt=.32*Math.sin(t*.45),tiltZ=.18*Math.sin(t*.31);
   const P0=cam(W,H,{x:.5,y:.62,S:Math.min(W*.29,H*.175),ry:.35,rx:-.62});
   const P=p=>P0(rotZ(rotX(p,tilt),tiltZ));
-  grid(ctx,P0,-1.6,5,.5);lines(ctx,MILL.D,P);
+  grid(ctx,P0,-1.6,5,.5);dots(ctx,MILL.D,P,ta,.035);
   // траектория фрезы вокруг первой коронки
   const [cx,cz]=MILL.crown;ctx.setLineDash([2,4]);ctx.beginPath();
   for(let i=0;i<=80;i++){const a=i/80*TAU*2.2,r=.12+.2*i/80;const q=P([cx+r*Math.cos(a),MILL.T+.02,cz+r*Math.sin(a)*.85]);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}
@@ -685,7 +694,7 @@ function drawMill(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRe
   cylinder(T,tip[0],tip[2],tip[1]+.75,tip[1]+1.05,.06,.18,INK,.9,8);
   cylinder(T,tip[0],tip[2],tip[1]+1.05,tip[1]+2.6,.32,.32,INK,.85,10);
   ring(T,tip[0],tip[1]+1.5,tip[2],.32,SIL,.4);ring(T,tip[0],tip[1]+2.0,tip[2],.32,SIL,.4);
-  lines(ctx,T,P0);
+  dots(ctx,T,P0,ta,.03,9000);
   // стружка
   const tp=P0(tip);ctx.fillStyle="rgba(232,229,222,.9)";for(let i=0;i<10;i++){const k=(t*3+i*.37)%1,an=i*2.4+t*5;ctx.globalAlpha=1-k;ctx.fillRect(tp[0]+Math.cos(an)*k*26,tp[1]-Math.abs(Math.sin(an))*k*18+k*k*20,1.6,1.6)}ctx.globalAlpha=1;
   // координаты станка
@@ -698,20 +707,20 @@ function drawMill(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRe
 /* контроль и упаковка: проверка коронки, паспорт, коробка */
 const PACK=(()=>{const B=[];boxL(B,-1.2,-.9,-.8,1.2,0,.8,INK,.7);boxL(B,-1.05,-.55,-.65,1.05,0,.65,SIL,.25);
   ring(B,0,0,0,.42,SIL,.35,36,1,.8);tooth(B,[0,-.05,0],1,0,.62,.55,.55,1,"m","#ffffff",.85,4,10);return B})();
-function drawPack(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);
+function drawPack(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);const ta=asm(cv);
   const P=cam(W,H,{x:.5,y:.56,S:Math.min(W*.29,H*.175),ry:-.5+.18*Math.sin(t*.3),rx:-.5});
-  grid(ctx,P,-.9,5,.5);lines(ctx,PACK,P);
+  grid(ctx,P,-.9,5,.5);dots(ctx,PACK,P,ta,.03);
   // крышка на петле по задней кромке
   const open=(Math.sin(t*.6)+1)/2*1.9,L=[];
   const lid=[[-1.2,0,-.8],[1.2,0,-.8],[1.2,0,.8],[-1.2,0,.8]].map(([x,y,z])=>{const dz=z+.8;return[x,dz*Math.sin(open),-.8+dz*Math.cos(open)]});
   L.push({p:[...lid,lid[0]],c:INK,a:.75});const th=lid.map(p=>[p[0],p[1]+.08*Math.cos(open),p[2]-.08*Math.sin(open)]);L.push({p:[...th,th[0]],c:INK,a:.35});
   for(let i=0;i<4;i++)L.push({p:[lid[i],th[i]],c:INK,a:.35});
-  lines(ctx,L,P);
+  dots(ctx,L,P,ta,.03,9000);
   // логотип на передней стенке
   const f=P([0,-.7,.8]);ctx.textAlign="center";label(ctx,"ALIF LAB",f[0],f[1]+4,"rgba(232,229,222,.75)",11);
   // паспорт изделия опускается в коробку
   const k=(t*.25)%1,py=1.6-k*1.6,card=[[-.5,py,-.2],[.5,py,-.2],[.5,py+.04,.5],[-.5,py+.04,.5]];
-  ctx.globalAlpha=k<.85?1:(1-k)/.15;lines(ctx,[{p:[...card,card[0]],c:"#ffffff",a:.9}],P);const cp=P([0,py,.15]);label(ctx,"паспорт изделия",cp[0],cp[1]-8,"rgba(255,255,255,.85)",10);ctx.globalAlpha=1;ctx.textAlign="left";
+  ctx.globalAlpha=k<.85?1:(1-k)/.15;dots(ctx,[{p:[...card,card[0]],c:"#ffffff",a:.9}],P,ta,.025,13000);const cp=P([0,py,.15]);label(ctx,"паспорт изделия",cp[0],cp[1]-8,"rgba(255,255,255,.85)",10);ctx.globalAlpha=1;ctx.textAlign="left";
   // чек-лист контроля
   const items=["Файлы и оттиски","Посадка 0,05 мм","Цвет A2 Vita"],step=Math.floor((t*.5)%4);
   items.forEach((s,i)=>{const y=26+i*18,on=i<step;ctx.strokeStyle=on?"rgba(232,229,222,.9)":"rgba(232,229,222,.3)";ctx.strokeRect(W-150,y-9,10,10);
@@ -725,11 +734,11 @@ const DEL=(()=>{const L=[];boxL(L,-2.1,0,-1.4,-1.3,.9,-.7,INK,.7);boxL(L,1.2,0,.
   for(let i=0;i<3;i++)L.push({p:[[-2.1,.25+i*.25,-.7],[-1.3,.25+i*.25,-.7]],c:INK,a:.18});
   const route=[[-1.7,0,-.55],[-1.7,0,.1],[0,0,.1],[0,0,1.1],[1.05,0,1.1]];return{L,route}})();
 function along(r,k){const seg=[];let tot=0;for(let i=1;i<r.length;i++){const d=Math.hypot(r[i][0]-r[i-1][0],r[i][2]-r[i-1][2]);seg.push(d);tot+=d}let s=k*tot;for(let i=0;i<seg.length;i++){if(s<=seg[i]){const u=s/seg[i];return[r[i][0]+(r[i+1][0]-r[i][0])*u,0,r[i][2]+(r[i+1][2]-r[i][2])*u]}s-=seg[i]}return r[r.length-1]}
-function drawDel(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);
+function drawDel(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);const ta=asm(cv);
   const P=cam(W,H,{x:.5,y:.44,S:Math.min(W*.19,H*.14),ry:.65+.12*Math.sin(t*.25),rx:-.75});
-  grid(ctx,P,0,6,.5);lines(ctx,DEL.L,P);
+  grid(ctx,P,0,6,.5);dots(ctx,DEL.L,P,ta,.04);
   ctx.setLineDash([3,5]);ctx.beginPath();DEL.route.forEach((p,i)=>{const q=P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.strokeStyle="rgba(232,229,222,.6)";ctx.stroke();ctx.setLineDash([]);
-  const k=(t*.12)%1,c=along(DEL.route,k),B=[];boxL(B,c[0]-.16,0,c[2]-.12,c[0]+.16,.2,c[2]+.12,"#ffffff",.95);lines(ctx,B,P);
+  const k=(t*.12)%1,c=along(DEL.route,k),B=[];boxL(B,c[0]-.16,0,c[2]-.12,c[0]+.16,.2,c[2]+.12,"#ffffff",.95);dots(ctx,B,P,ta,.025,9000);
   const a=P([-1.7,1.05,-1.05]),b=P([1.65,1.35,1.1]);ctx.textAlign="center";label(ctx,"ALIF LAB",a[0],a[1]-6);label(ctx,"клиника",b[0],b[1]-6);ctx.textAlign="left";
   const st=k<.12?"Заказ готов · фото-контроль отправлен":k<.92?"Курьер в пути · окно 15:00–17:00":"Доставлено в клинику";
   label(ctx,st,16,H*.7,"rgba(232,229,222,.85)",12);
