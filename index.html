@@ -705,22 +705,33 @@ function drawMill(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRe
 }
 
 /* контроль и упаковка: проверка коронки, паспорт, коробка */
-const PACK=(()=>{const B=[];boxL(B,-1.2,-.9,-.8,1.2,0,.8,INK,.7);boxL(B,-1.05,-.55,-.65,1.05,0,.65,SIL,.25);
-  ring(B,0,0,0,.42,SIL,.35,36,1,.8);tooth(B,[0,-.05,0],1,0,.62,.55,.55,1,"m","#ffffff",.85,4,10);return B})();
+function tube(L,pts,r0,r1,col,a,fl=1){const sub=[];for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i],n=Math.max(2,Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1],q[2]-p[2])/.07));for(let j=i>1?1:0;j<=n;j++){const u=j/n;sub.push([p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,p[2]+(q[2]-p[2])*u])}}
+  const nr=sub.length,R=[];for(let i=0;i<nr;i++){const A=sub[Math.max(0,i-1)],B=sub[Math.min(nr-1,i+1)];let T=[B[0]-A[0],B[1]-A[1],B[2]-A[2]];const tl=Math.hypot(...T);T=T.map(v=>v/tl);
+    let N=[T[1]*0-T[2]*1,T[2]*0-T[0]*0,T[0]*1-T[1]*0];let nl=Math.hypot(...N)||1;N=N.map(v=>v/nl);const Bv=[T[1]*N[2]-T[2]*N[1],T[2]*N[0]-T[0]*N[2],T[0]*N[1]-T[1]*N[0]];
+    const k=i/(nr-1),r=r0+(r1-r0)*k*k,c=sub[i],ring=[];for(let m=0;m<=14;m++){const th=m/14*TAU,cu=Math.cos(th)*r,sv=Math.sin(th)*r*fl;ring.push([c[0]+N[0]*cu+Bv[0]*sv,c[1]+N[1]*cu+Bv[1]*sv,c[2]+N[2]*cu+Bv[2]*sv])}R.push(ring);if(i%2===0||i===nr-1)L.push({p:ring,c:col,a:a*.75})}
+  for(const m of [0,4,7,11])L.push({p:R.map(rg=>rg[m]),c:col,a})}
+/* две руки в перчатках протягивают коробочку: держат за бока, пальцы на передней стенке */
+function hand(L,sx){const X=p=>[p[0]*sx,p[1],-p[2]];const C=SIL,A=.6;
+  tube(L,[[1.12,-1.75,-1.25],[1.02,-.85,-.78],[.95,-.3,-.36]].map(X),.17,.13,C,A,.8);   // предплечье
+  tube(L,[[.95,-.3,-.36],[.85,-.22,-.1],[.8,-.2,.12]].map(X),.13,.12,C,A,.55);           // ладонь на боковой стенке
+  [[-.04,.03,.36],[-.145,.04,.3],[-.25,.03,.34],[-.355,0,.44]].forEach(([y,dz,e])=>
+    tube(L,[[.8,y,.12+dz],[.77,y,.33],[.735,y,.5],[.6,y-.01,.56],[e,y-.03,.56]].map(X),.038,.03,C,A));   // пальцы на передней стенке
+  tube(L,[[.92,-.2,-.3],[.82,-.04,-.2],[.72,.035,-.12],[.6,.04,-.06]].map(X),.05,.036,C,A);  // большой палец сверху
+}
+const PACK=(()=>{const B=[];boxL(B,-.68,-.45,-.48,.68,0,.48,INK,.75);boxL(B,-.58,-.3,-.38,.58,0,.38,SIL,.25);
+  ring(B,0,0,0,.24,SIL,.35,30,1,.8);tooth(B,[0,-.03,0],1,0,.36,.32,.32,1,"m","#ffffff",.9,4,10);
+  const H=[];hand(H,1);hand(H,-1);return{B,H}})();
 function drawPack(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);const ta=asm(cv);
-  const P=cam(W,H,{x:.5,y:.56,S:Math.min(W*.29,H*.175),ry:-.5+.18*Math.sin(t*.3),rx:-.5});
-  grid(ctx,P,-.9,5,.5);dots(ctx,PACK,P,ta,.03);
+  const ry=.12*Math.sin(t*.3),bob=.04*Math.sin(t*.8);
+  const P0=cam(W,H,{x:.5,y:.5,S:Math.min(W*.33,H*.27),ry,rx:-.42}),P=p=>P0([p[0],p[1]+bob,p[2]]);
+  grid(ctx,P0,-1.0,5,.5);dots(ctx,PACK.B,P,ta,.025);dots(ctx,PACK.H,P,ta,.028,4000);
   // крышка на петле по задней кромке
-  const open=(Math.sin(t*.6)+1)/2*1.9,L=[];
-  const lid=[[-1.2,0,-.8],[1.2,0,-.8],[1.2,0,.8],[-1.2,0,.8]].map(([x,y,z])=>{const dz=z+.8;return[x,dz*Math.sin(open),-.8+dz*Math.cos(open)]});
-  L.push({p:[...lid,lid[0]],c:INK,a:.75});const th=lid.map(p=>[p[0],p[1]+.08*Math.cos(open),p[2]-.08*Math.sin(open)]);L.push({p:[...th,th[0]],c:INK,a:.35});
+  const open=(Math.sin(t*.6)+1)/2*1.25,L=[];
+  const lid=[[-.68,0,-.48],[.68,0,-.48],[.68,0,.48],[-.68,0,.48]].map(([x,y,z])=>{const dz=.48-z;return[x,dz*Math.sin(open),.48-dz*Math.cos(open)]});
+  L.push({p:[...lid,lid[0]],c:INK,a:.75});const th=lid.map(p=>[p[0],p[1]+.06*Math.cos(open),p[2]+.06*Math.sin(open)]);L.push({p:[...th,th[0]],c:INK,a:.35});
   for(let i=0;i<4;i++)L.push({p:[lid[i],th[i]],c:INK,a:.35});
-  dots(ctx,L,P,ta,.03,9000);
-  // логотип на передней стенке
-  const f=P([0,-.7,.8]);ctx.textAlign="center";label(ctx,"ALIF LAB",f[0],f[1]+4,"rgba(232,229,222,.75)",11);
-  // паспорт изделия опускается в коробку
-  const k=(t*.25)%1,py=1.6-k*1.6,card=[[-.5,py,-.2],[.5,py,-.2],[.5,py+.04,.5],[-.5,py+.04,.5]];
-  ctx.globalAlpha=k<.85?1:(1-k)/.15;dots(ctx,[{p:[...card,card[0]],c:"#ffffff",a:.9}],P,ta,.025,13000);const cp=P([0,py,.15]);label(ctx,"паспорт изделия",cp[0],cp[1]-8,"rgba(255,255,255,.85)",10);ctx.globalAlpha=1;ctx.textAlign="left";
+  dots(ctx,L,P,ta,.025,11000);
+  const f=P([0,-.24,-.48]);ctx.textAlign="center";label(ctx,"ALIF LAB",f[0],f[1]+4,"rgba(232,229,222,.75)",10);ctx.textAlign="left";
   // чек-лист контроля
   const items=["Файлы и оттиски","Посадка 0,05 мм","Цвет A2 Vita"],step=Math.floor((t*.5)%4);
   items.forEach((s,i)=>{const y=26+i*18,on=i<step;ctx.strokeStyle=on?"rgba(232,229,222,.9)":"rgba(232,229,222,.3)";ctx.strokeRect(W-150,y-9,10,10);
