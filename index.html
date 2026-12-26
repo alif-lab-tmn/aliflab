@@ -160,10 +160,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="facts" aria-label="Ключевые условия">
   <div class="wrap">
     <div class="fact"><b>48–72 ч</b><span>срок по стандартным кейсам</span></div>
-    <div class="fact"><b>24 ч</b><span>Rush — срочно, по доп. тарифу</span></div>
+    <div class="fact"><b>24 ч</b><span>срочное изготовление, по доп. тарифу</span></div>
     <div class="fact"><b>3 этапа</b><span>контроля качества</span></div>
     <div class="fact"><b>12 мес</b><span>храним CAM-файлы и фотопротокол</span></div>
   </div>
+  <div class="cta mcta"><a class="btn" href="#order">Назначить тестовый заказ</a><a class="btn ghost" href="#price">Смотреть прайс</a></div>
 </section>
 
 <style>
@@ -266,6 +267,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="wrap">
     <h2>Услуги лаборатории</h2>
     <p class="lead">Коронки, виниры, работы на имплантах и All-on-4/6 — для частных врачей, клиник и лабораторий-партнёров.</p>
+    <p class="swipe swipe-s" aria-hidden="true">Листайте вправо <span>→</span></p>
     <div class="stage2" id="stage2">
       <div class="floor" aria-hidden="true"></div>
       <div class="snav" role="tablist" aria-label="Услуги" id="snav"></div>
@@ -273,7 +275,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div class="frame-br" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="dots" id="sdots" aria-hidden="true"></div>
       <div class="hud2 bl" aria-hidden="true">57.15° N · 65.53° E<br>Тюмень, ул. 2-ая Молодежная, 12</div>
-      <div class="hud2 br2"><div>Срок<b>48–72 ч</b></div><div>Rush<b>24 ч</b></div><div>Контроль<b>3 этапа</b></div></div>
+      <div class="hud2 br2"><div>Срок<b>48–72 ч</b></div><div>Срочно<b>24 ч</b></div><div>Контроль<b>3 этапа</b></div></div>
     </div>
   </div>
 </section>
@@ -322,7 +324,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 <section class="band" id="price">
   <div class="wrap">
-    <h2>Прайс 2026</h2>
+    <h2>Прайс 2027</h2>
     <p class="lead">Цены в рублях за единицу. Для клиник с регулярными заказами — фиксированная прайс-матрица по договору.</p>
     <div class="pstage">
       <div class="floor" aria-hidden="true"></div>
@@ -331,7 +333,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div class="pcard2">
         <div class="pc-head"><span id="pcat">Модели</span><span id="pnum">01</span></div>
         <table class="ptable"><tbody id="ptbody"></tbody></table>
-        <p class="pnote">Rush 24 ч — по дополнительному тарифу. Стоимость сложного кейса рассчитает менеджер.</p>
+        <p class="pnote">Срочное изготовление за 24 ч — по дополнительному тарифу. Стоимость сложного кейса рассчитает менеджер.</p>
       </div>
     </div>
   </div>
@@ -996,6 +998,19 @@ requestAnimationFrame(frame);
 .badges{position:relative}
 .badges::before{content:"";position:absolute;left:50%;top:48%;width:100%;height:90%;transform:translate(-50%,-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(236,238,239,.12),rgba(236,238,239,0) 70%);pointer-events:none;z-index:-1}
 @media(max-width:900px){.q{padding:22px 20px 24px!important}.qi{width:46px;height:46px;margin-bottom:16px}}
+</style>
+<style>
+/* «Листайте вправо» — всегда справа */
+.swipe,.phint{justify-content:flex-end;text-align:right}
+.swipe-s{display:flex!important;margin:28px 0 -24px}
+.swipe-s+.stage2{margin-top:16px}
+@media(max-width:900px){.swipe-s{margin:20px 0 -28px}}
+/* телефон: кнопки «Назначить тестовый заказ / Смотреть прайс» — в конце блока с цифрами */
+.mcta{display:none}
+@media(max-width:900px){
+  .hero .cta{display:none}
+  .mcta{display:flex;flex-wrap:wrap;gap:10px;padding:22px 0 26px}
+}
 </style>
 </body>
 </html>
