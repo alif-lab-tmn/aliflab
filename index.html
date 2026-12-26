@@ -113,7 +113,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="hero" id="hero">
   <div class="stage has-video" id="stage">
     <!-- Ваше видео: положите файл hero.mp4 рядом с index.html — оно заменит анимацию -->
-    <video id="heroVideo" src="hero.mp4" poster="hero-poster.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+    <video id="heroVideo" src="hero.mp4" poster="hero-poster.jpg" muted loop playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
     <div class="vhud" id="vhud" aria-hidden="true">
       <svg class="vdim" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
         <g id="dimC" class="sc sc2">
@@ -870,7 +870,7 @@ requestAnimationFrame(frame);
 .foot{background:radial-gradient(45% 140% at 100% 100%,rgba(var(--glow),.07),rgba(0,0,0,0) 70%),var(--deep)}
 .pfield::after{background:linear-gradient(180deg,rgba(13,14,15,0),rgba(13,14,15,.0))}
 @media(max-width:900px){
-  .hero{background:radial-gradient(90% 40% at 0% 70%,rgba(var(--glow),.10),rgba(0,0,0,0) 72%),var(--deep)}
+  .hero{background:var(--deep)!important}
   .reels{background:radial-gradient(90% 30% at 0% 20%,rgba(var(--glow),.14),rgba(0,0,0,0) 72%),var(--deep)}
   .svc{background:radial-gradient(90% 30% at 100% 20%,rgba(var(--glow),.12),rgba(0,0,0,0) 72%),var(--deep)}
   .qa,.pass{background-size:auto}
@@ -1026,5 +1026,12 @@ requestAnimationFrame(frame);
 .swipe span,.phint span{display:inline-block;font-size:13px!important;color:var(--bone);animation:nudge 1.4s ease-in-out infinite}
 </style>
 <style>.order .hint{margin-top:16px}.ct .info{padding-top:clamp(16px,2.5vw,40px)!important}</style>
+<style>
+/* видео на первом экране: без системной кнопки «плей» на iPhone */
+#heroVideo::-webkit-media-controls,#heroVideo::-webkit-media-controls-panel,#heroVideo::-webkit-media-controls-overlay-play-button,#heroVideo::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0!important}
+#heroVideo{pointer-events:none}
+/* телефон: блок «Передайте нам кейс» чуть ниже */
+@media(max-width:900px){.order .wrap{margin-top:56px!important}}
+</style>
 </body>
 </html>
