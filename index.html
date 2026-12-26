@@ -859,5 +859,29 @@ function frame(now){const t=red?2:(now-t0)/1000;
 requestAnimationFrame(frame);
 }}
 </script>
+<style>
+/* ===== световой градиент по всему сайту: мягкий свет из края уходит в графит ===== */
+:root{--glow:236,238,239}
+.facts{background:radial-gradient(40% 140% at 0% 50%,rgba(var(--glow),.07),rgba(0,0,0,0) 70%),var(--deep)}
+.reels{background:radial-gradient(55% 40% at 0% 28%,rgba(var(--glow),.16) 0%,rgba(var(--glow),.05) 40%,rgba(0,0,0,0) 72%),radial-gradient(40% 35% at 100% 85%,rgba(var(--glow),.06),rgba(0,0,0,0) 70%),var(--deep)}
+.svc{background:radial-gradient(50% 40% at 100% 30%,rgba(var(--glow),.13) 0%,rgba(var(--glow),.04) 40%,rgba(0,0,0,0) 72%),radial-gradient(45% 35% at 0% 85%,rgba(var(--glow),.06),rgba(0,0,0,0) 70%),var(--deep)}
+.qa{background:radial-gradient(55% 45% at 0% 35%,rgba(var(--glow),.14) 0%,rgba(var(--glow),.04) 40%,rgba(0,0,0,0) 72%),var(--deep)}
+#price{background:radial-gradient(55% 45% at 100% 35%,rgba(var(--glow),.14) 0%,rgba(var(--glow),.04) 40%,rgba(0,0,0,0) 72%),var(--deep)}
+.pass{background:radial-gradient(55% 50% at 0% 40%,rgba(var(--glow),.15) 0%,rgba(var(--glow),.05) 40%,rgba(0,0,0,0) 72%),var(--deep)}
+/* блок заявки: светящаяся дуга, как край планеты на референсе */
+.order{background:
+  linear-gradient(180deg,var(--deep) 0%,rgba(13,14,15,0) 22%,rgba(13,14,15,0) 78%,var(--deep) 100%),
+  radial-gradient(circle at 122% 46%,rgba(0,0,0,0) 0,rgba(0,0,0,0) 37%,rgba(var(--glow),.20) 39.2%,rgba(var(--glow),.07) 42%,rgba(0,0,0,0) 50%),
+  radial-gradient(45% 50% at 100% 46%,rgba(var(--glow),.10),rgba(0,0,0,0) 70%),var(--deep)}
+.ct{background:radial-gradient(50% 120% at 0% 100%,rgba(var(--glow),.08),rgba(0,0,0,0) 70%),var(--deep)}
+.foot{background:radial-gradient(45% 140% at 100% 100%,rgba(var(--glow),.07),rgba(0,0,0,0) 70%),var(--deep)}
+.pfield::after{background:linear-gradient(180deg,rgba(13,14,15,0),rgba(13,14,15,.0))}
+@media(max-width:900px){
+  .hero{background:radial-gradient(90% 40% at 0% 70%,rgba(var(--glow),.10),rgba(0,0,0,0) 72%),var(--deep)}
+  .reels{background:radial-gradient(90% 30% at 0% 20%,rgba(var(--glow),.14),rgba(0,0,0,0) 72%),var(--deep)}
+  .svc{background:radial-gradient(90% 30% at 100% 20%,rgba(var(--glow),.12),rgba(0,0,0,0) 72%),var(--deep)}
+  .qa,.pass{background-size:auto}
+}
+</style>
 </body>
 </html>
