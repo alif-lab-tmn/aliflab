@@ -634,11 +634,11 @@ function drawJaw(ctx,cv,t){
 let CP=null,cpStart=0,cpLast=0;
 function buildCP(){const pts=[];for(const l of CROWN){const a=l.a,bright=a>.8||l.c==="#ffffff";for(let i=1;i<l.p.length;i++){const p0=l.p[i-1],p1=l.p[i],d=Math.hypot(p1[0]-p0[0],p1[1]-p0[1],p1[2]-p0[2]),n=Math.max(1,Math.round(d/.035));
   for(let j=0;j<n;j++){const u=(j+Math.random())/n;pts.push({t:[p0[0]+(p1[0]-p0[0])*u+(Math.random()-.5)*.012,p0[1]+(p1[1]-p0[1])*u+(Math.random()-.5)*.012,p0[2]+(p1[2]-p0[2])*u+(Math.random()-.5)*.012],
-   s:[(Math.random()-.5)*6,(Math.random()-.3)*5,(Math.random()-.5)*5],d:Math.random()*.7+Math.max(0,p0[1]+1.4)*.25,a:Math.min(1,.45+a*.7),b:bright})}}}return pts}
-function drawCrown(ctx,cv,t){if(!CROWN)CROWN=buildCrown();if(!CP)CP=buildCP();const now=performance.now();if(now-cpLast>600)cpStart=now;cpLast=now;
+   s:[(Math.random()-.5)*6,(Math.random()-.3)*5,(Math.random()-.5)*5],d:Math.random()*.45+Math.max(0,p0[1]+1.4)*.14,a:Math.min(1,.45+a*.7),b:bright})}}}return pts}
+function drawCrown(ctx,cv,t){if(!CROWN)CROWN=buildCrown();if(!CP)CP=buildCP();const now=performance.now();
   const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);const P=cam(W,H,{x:.5,y:.42,S:Math.min(W*.36,H*.2),ry:t*.4,rx:-.35});grid(ctx,P,-1.4,5,.5);
-  const ta=reduce?99:(now-cpStart)/1000,ez=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);ctx.globalCompositeOperation="lighter";ctx.fillStyle="#ece8df";
-  for(const q of CP){const g=ez((ta-q.d)/2),x=q.s[0]+(q.t[0]-q.s[0])*g,y=q.s[1]+(q.t[1]-q.s[1])*g,z=q.s[2]+(q.t[2]-q.s[2])*g,r=P([x,y,z]);
+  const ta=asm(cv),ez=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);ctx.globalCompositeOperation="lighter";ctx.fillStyle="#ece8df";
+  for(const q of CP){const g=ez((ta-q.d)/1.2),x=q.s[0]+(q.t[0]-q.s[0])*g,y=q.s[1]+(q.t[1]-q.s[1])*g,z=q.s[2]+(q.t[2]-q.s[2])*g,r=P([x,y,z]);
     if(r[0]<-2||r[0]>W+2||r[1]<-2||r[1]>H+2)continue;ctx.globalAlpha=q.a*(.55+.45*g)*Math.min(1,Math.max(.25,.65+r[2]*.2));const sz=q.b?1.6:1.2;ctx.fillRect(r[0],r[1],sz,sz)}
   ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over"}
 function drawDisc(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);const P=cam(W,H,{x:.5,y:.4,S:Math.min(W*.25,H*.16),ry:t*.15,rx:-.62});lines(ctx,DISC,P);
@@ -656,11 +656,11 @@ function ring(L,cx,cy,cz,r,col,a,n=40,sx=1,sz=1){const p=[];for(let i=0;i<=n;i++
 function cylinder(L,cx,cz,y0,y1,r0,r1,col,a,n=6){for(let k=0;k<=1;k++)ring(L,cx,k?y1:y0,cz,k?r1:r0,col,a);for(let i=0;i<n;i++){const t=i/n*TAU;L.push({p:[[cx+r0*Math.cos(t),y0,cz+r0*Math.sin(t)],[cx+r1*Math.cos(t),y1,cz+r1*Math.sin(t)]],c:col,a:a*.6})}}
 function boxL(L,x0,y0,z0,x1,y1,z1,col,a){const v=[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]];[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>L.push({p:[v[i],v[j]],c:col,a}))}
 const RT=new Float32Array(16384).map(()=>Math.random()),AS=new Map();
-function asm(cv){const now=performance.now();let s=AS.get(cv);if(!s||now-s.l>600){s={s:now,l:now};AS.set(cv,s)}s.l=now;return reduce?99:(now-s.s)/1000}
+let asmLast=0;function asm(cv){const now=performance.now();let s=AS.get(cv);if(!s||now-s.l>600){const st=Math.max(now,asmLast+450);asmLast=st;s={s:st,l:now};AS.set(cv,s)}s.l=now;return reduce?99:(now-s.s)/1000}
 function dots(ctx,L,P,ta,sp,k=0,m=1){if(m<=0)return k;const ez=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3),W=ctx.canvas.clientWidth,H=ctx.canvas.clientHeight;ctx.globalCompositeOperation="lighter";ctx.fillStyle="#ece8df";
   for(const l of L){const br=l.c==="#ffffff"||l.a>.8,al=Math.min(1,.35+l.a*.75);for(let i=1;i<l.p.length;i++){const a=l.p[i-1],b=l.p[i],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])/sp));
     for(let j=0;j<n;j++){const r1=RT[k&16383],r2=RT[(k+5471)&16383],r3=RT[(k+9973)&16383],r4=RT[(k+12011)&16383];k++;const u=(j+r4)/n;
-      let x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u,z=a[2]+(b[2]-a[2])*u;const g=ez((ta-(r2*.8+Math.max(0,y+1.5)*.2))/2);
+      let x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u,z=a[2]+(b[2]-a[2])*u;const g=ez((ta-(r2*.45+Math.max(0,y+1.5)*.12))/1.2);
       if(g<1){x=(r1-.5)*6+(x-(r1-.5)*6)*g;y=(r2-.3)*5+(y-(r2-.3)*5)*g;z=(r3-.5)*6+(z-(r3-.5)*6)*g}
       const q=P([x,y,z]);if(q[0]<-2||q[0]>W+2||q[1]<-2||q[1]>H+2)continue;ctx.globalAlpha=al*(.55+.45*g)*m;const sz=br?1.6:1.2;ctx.fillRect(q[0],q[1],sz,sz)}}}
   ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";return k}
@@ -736,7 +736,7 @@ const PACK=(()=>{const B=[],T=[];molar(T,[0,.22,0],"#ffffff",.95);boxL(B,-.68,-.
 function drawPack(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);const ta=asm(cv);
   const ry=.12*Math.sin(t*.3),bob=.04*Math.sin(t*.8);
   const P0=cam(W,H,{x:.5,y:.5,S:Math.min(W*.33,H*.3),ry:-.5+ry,rx:-.3}),P=p=>P0([p[0],p[1]+bob,p[2]]);
-  grid(ctx,P0,-1.0,5,.5);const fx=Math.min(1,Math.max(0,(ta-2.4)/.9));dots(ctx,PACK.B,P,ta,.025,0,1-fx*.6);dots(ctx,PACK.T,P,ta,.02,6000,1-fx);if(fx>0){lines(ctx,PACK.T,P,()=>fx);lines(ctx,PACK.B,P,()=>fx*.5)}
+  grid(ctx,P0,-1.0,5,.5);const fx=Math.min(1,Math.max(0,(ta-1.6)/.7));dots(ctx,PACK.B,P,ta,.025,0,1-fx*.6);dots(ctx,PACK.T,P,ta,.02,6000,1-fx);if(fx>0){lines(ctx,PACK.T,P,()=>fx);lines(ctx,PACK.B,P,()=>fx*.5)}
   // крышка на петле по задней кромке
   const open=1.72+.06*Math.sin(t*.6),L=[];
   const lid=[[-.68,0,-.48],[.68,0,-.48],[.68,0,.48],[-.68,0,.48]].map(([x,y,z])=>{const dz=.48-z;return[x,dz*Math.sin(open),.48-dz*Math.cos(open)]});
@@ -768,7 +768,7 @@ const cad=document.getElementById("cad"),mini=document.getElementById("mini"),mi
 const c1=setup(cad),c2=setup(mini),c3=setup(mill),c4=setup(pack),c5=setup(deliv);
 const wave=document.getElementById("wave"),axis=document.getElementById("axis");
 function waveD(t){let d="";for(let x=0;x<=220;x+=4){const y=19+9*Math.sin(x*.06+t*2)*Math.sin(x*.013+t*.7)+3*Math.sin(x*.21-t*3);d+=(x?"L":"M")+x+" "+y.toFixed(1)}return d}
-const vis=new Map();const io=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)));[cad,mini,mill,pack,deliv].forEach(c=>{vis.set(c,true);io.observe(c)});
+const vis=new Map();const io=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting&&e.intersectionRatio>=.35)),{threshold:[0,.35,.7]});[cad,mini,mill,pack,deliv].forEach(c=>{vis.set(c,false);io.observe(c)});
 const t0=performance.now();
 function frame(now){
   const t=reduce?1.5:(now-t0)/1000;
@@ -846,7 +846,7 @@ for(let L=0;L<7;L++){const z0=-3+L*1.3,amp=.6+rnd()*.8,fr=.25+rnd()*.3,n=Math.ro
 // звёзды
 for(let i=0;i<(mob?60:160);i++)P.push([(rnd()-.5)*24,1+rnd()*7,-6-rnd()*6,.6]);
 const ph=P.map(()=>rnd()*6.28);
-const ST=P.map(p=>p[4]?[(rnd()-.5)*14,(rnd()-.3)*8,(rnd()-.5)*10]:null),DL=P.map(p=>p[4]?rnd()*.8+Math.max(0,p[1]+1.9)*.22:0);
+const ST=P.map(p=>p[4]?[(rnd()-.5)*14,(rnd()-.3)*8,(rnd()-.5)*10]:null),DL=P.map(p=>p[4]?rnd()*.5+Math.max(0,p[1]+1.9)*.13:0);
 let tIn=null;const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
 let W=0,H=0,DPR=1;function fit(){const r=cv.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
 new ResizeObserver(fit).observe(cv);fit();
@@ -857,7 +857,7 @@ function frame(now){const t=red?2:(now-t0)/1000;
   if(vis||red){ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation="lighter";const spin=t*.45,rx=-.22+my*.1,cx=Math.cos(rx),sx=Math.sin(rx);
    const S=Math.min(W*(mob?.24:.16),H*.21),ox=W*(mob?.5:.64)+mx*20,oy=H*(mob?.46:.54);
    const ta=red?99:tIn===null?0:(now-tIn)/1000;
-   for(let i=0;i<P.length;i++){const q=P[i];let p=q;if(q[4]){const g=ease((ta-DL[i])/2.2),s0=ST[i];p=[s0[0]+(q[0]-s0[0])*g,s0[1]+(q[1]-s0[1])*g,s0[2]+(q[2]-s0[2])*g,q[3]*(.7+.3*g)]}const ry=q[4]?spin:(-.2+mx*.25),cy=Math.cos(ry),sy=Math.sin(ry);let X=p[0]*cy+p[2]*sy,Z=-p[0]*sy+p[2]*cy;let Y=p[1]*cx-Z*sx;Z=p[1]*sx+Z*cx;const f=7/(7-Z*.9);if(f<=0||f>4)continue;
+   for(let i=0;i<P.length;i++){const q=P[i];let p=q;if(q[4]){const g=ease((ta-DL[i])/1.4),s0=ST[i];p=[s0[0]+(q[0]-s0[0])*g,s0[1]+(q[1]-s0[1])*g,s0[2]+(q[2]-s0[2])*g,q[3]*(.7+.3*g)]}const ry=q[4]?spin:(-.2+mx*.25),cy=Math.cos(ry),sy=Math.sin(ry);let X=p[0]*cy+p[2]*sy,Z=-p[0]*sy+p[2]*cy;let Y=p[1]*cx-Z*sx;Z=p[1]*sx+Z*cx;const f=7/(7-Z*.9);if(f<=0||f>4)continue;
      const px=ox+X*S*f,py=oy-Y*S*f;if(px<-2||px>W+2||py<-2||py>H+2)continue;
      const tw=.7+.3*Math.sin(t*1.6+ph[i]);let a=p[3]*tw*Math.min(1,Math.max(.15,.6+Z*.15));if(p[3]<1)a*=Math.max(0,1-Math.abs(p[0])/9);
      ctx.globalAlpha=Math.min(1,a);ctx.fillStyle="#e9e5dc";const sz=p[3]>=.9?1.5:1.2;ctx.fillRect(px,py,sz,sz)}
