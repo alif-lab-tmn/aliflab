@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ALIF LAB — зуботехническая лаборатория</title>
-<meta name="description" content="Цифровая зуботехническая лаборатория полного цикла в Тюмени. CAD/CAM, цирконий, e.max. Срок 48–72 часа, паспорт изделия в каждом заказе.">
+<meta name="description" content="Цифровая зуботехническая лаборатория полного цикла в Тюмени. CAD/CAM, цирконий, e.max. Срок 48–72 часа.">
 <link rel="preload" href="fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/kreadon-light.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -144,7 +144,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="txt">
     <span class="lbl">Цифровая зуботехническая лаборатория · Тюмень</span>
     <h1>От скана до посадки за 24–72 часа</h1>
-    <p class="sub">Цирконий, пресс-керамика, CAD/CAM. Паспорт изделия в каждом заказе.</p>
+    <p class="sub">Цирконий, пресс-керамика, CAD/CAM.</p>
     <div class="cta"><a class="btn" href="#order">Назначить тестовый заказ</a><a class="btn ghost" href="#price">Смотреть прайс</a></div>
   </div>
 </section>
@@ -202,7 +202,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div class="strip">
       <figure class="frame f-scan"><span class="n">Этап 1</span><canvas id="mini" aria-hidden="true"></canvas><figcaption><b>Скан и проектирование</b><span>Проверяем файлы на входе, моделируем в CAD.</span></figcaption></figure>
       <figure class="frame f-dark"><span class="n">Этап 2</span><canvas id="mill" aria-hidden="true"></canvas><figcaption><b>Фрезеровка и печать</b><span>5-осевая фрезеровка диоксида циркония, 3D-печать.</span></figcaption></figure>
-      <figure class="frame f-dark"><span class="n">Этап 3</span><canvas id="pack" aria-hidden="true"></canvas><figcaption><b>Контроль и упаковка</b><span>3 этапа контроля, паспорт изделия, фирменная коробка.</span></figcaption></figure>
+      <figure class="frame f-dark"><span class="n">Этап 3</span><canvas id="pack" aria-hidden="true"></canvas><figcaption><b>Контроль и упаковка</b><span>3 этапа контроля, фирменная коробка.</span></figcaption></figure>
       <figure class="frame f-dark"><span class="n">Этап 4</span><canvas id="deliv" aria-hidden="true"></canvas><figcaption><b>Доставка в клинику</b><span>Курьер «дверь в дверь» в согласованное окно, статус в мессенджере.</span></figcaption></figure>
     </div>
     <p class="swipe" aria-hidden="true">Листайте вправо <span>→</span></p>
@@ -299,7 +299,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div class="qgrid">
         <div class="q"><i class="qi" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="8" cy="28" r="4"/><circle cx="20" cy="20" r="4"/><circle cx="32" cy="12" r="4"/><path d="M11 26l6-4M23 18l6-4"/><path d="M29.5 12l1.8 1.8 3.2-3.6"/></svg></i><b>3-ступенчатый контроль</b><span>Входной контроль файлов → контроль после обработки → финальная проверка посадки и цвета.</span></div>
         <div class="q"><i class="qi" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M31 15a12 12 0 1 0 1.5 9"/><path d="M32 8v7h-7"/><path d="M15 20l4 4 7-8"/></svg></i><b>Бесплатная корректировка</b><span>Если изделие не соответствует ТЗ, переделываем без оплаты.</span></div>
-        <div class="q"><i class="qi" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="8" y="6" width="24" height="28" rx="3"/><path d="M13 13h14M13 18h10"/><circle cx="20" cy="26" r="4"/><path d="M17.5 29.5L16 35l4-2 4 2-1.5-5.5"/></svg></i><b>Сертифицированные материалы</b><span>Цирконий, e.max, PMMA — номер партии указан в паспорте.</span></div>
+        <div class="q"><i class="qi" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="8" y="6" width="24" height="28" rx="3"/><path d="M13 13h14M13 18h10"/><circle cx="20" cy="26" r="4"/><path d="M17.5 29.5L16 35l4-2 4 2-1.5-5.5"/></svg></i><b>Сертифицированные материалы</b><span>Работаем с цирконием, e.max и PMMA.</span></div>
         <div class="q"><i class="qi" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M11 5h13l7 7v23H11z"/><path d="M24 5v7h7"/><path d="M15 19h12M15 24h12M15 29h7"/></svg></i><b>Договор и NDA</b><span>Прозрачная прайс-матрица и отчётность для клиник.</span></div>
       </div>
       <figure class="badges"><img src="badges.png" alt="Бейджи сотрудников ALIF LAB" loading="lazy"><figcaption>У каждого изделия — ответственный техник</figcaption></figure>
@@ -354,34 +354,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .order .hint b{color:var(--light);font-weight:500}
 @media(max-width:860px){.order .wrap{grid-template-columns:1fr;margin-top:-20px}.order .side2{align-items:flex-start}.cta2{justify-content:flex-start}.order .hint{text-align:left}}
 </style>
-<section class="band pass" id="passport">
-  <div class="wrap">
-    <div>
-      <h2>Паспорт изделия в каждом заказе</h2>
-      <p class="lead">Материал, партия, оборудование, дата и ответственный техник. Вы знаете, из чего и кем сделана каждая конструкция.</p>
-      <ul class="who">
-        <li><span>Частные стоматологи</span><span>посадка с первого раза, чат с техником</span></li>
-        <li><span>Клиники 5–15 кресел</span><span>прайс-матрица, один менеджер</span></li>
-        <li><span>Эстетика</span><span>shade-протокол и фотоконтроль</span></li>
-        <li><span>Имплантологи</span><span>планирование, абатменты, All-on-4/6</span></li>
-        <li><span>Лаборатории-партнёры</span><span>субподряд, STL/PLY, NDA</span></li>
-      </ul>
-    </div>
-    <div class="pcard" role="figure" aria-label="Пример паспорта изделия">
-      <div class="hd"><img src="logo-dark.png" alt="ALIF LAB"><span>Паспорт изделия · заказ №3421</span></div>
-      <dl>
-        <dt>Изделие</dt><dd>Коронка на импланте, 3.6</dd>
-        <dt>Материал</dt><dd>ZrO₂ multilayer</dd>
-        <dt>Оттенок</dt><dd>A2 Vita</dd>
-        <dt>Абатмент</dt><dd>титановый, индивидуальный</dd>
-        <dt>Посадочный зазор</dt><dd>0,05 мм</dd>
-        <dt>Готовность</dt><dd>чт, 16:00</dd>
-        <dt>Ответственный</dt><dd>техник Муса</dd>
-      </dl>
-      <p class="note">Пример заполнения паспорта</p>
-    </div>
-  </div>
-</section>
+
 
 <style>
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-top:40px;padding-bottom:6px;scrollbar-width:thin}
