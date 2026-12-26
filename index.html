@@ -170,7 +170,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .reels{background:var(--black)}
 .reels .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
-@media(min-width:901px){.reels .wrap{max-width:1240px}.strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.reels .frame{aspect-ratio:16/11}}
+@media(min-width:901px){.reels .wrap{max-width:1240px}.strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:calc(100vw - 2*max(2.5vw,16px));margin-left:calc(50% - 50vw + max(2.5vw,16px))}.reels .frame{aspect-ratio:16/11}}
 .frame{margin:0;position:relative;aspect-ratio:9/14;overflow:hidden;background:#101214;border:1px solid var(--line)}
 .frame img,.frame video,.frame canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;background:linear-gradient(0deg,rgba(13,14,15,.96) 30%,rgba(13,14,15,0));font-size:14px}
@@ -312,6 +312,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .who li span:first-child{color:var(--light)}.who li span:last-child{color:var(--mid);text-align:right}
 @media(max-width:860px){.pass .wrap{grid-template-columns:1fr}.pcard{transform:none}}
 </style>
+<section class="band" id="price">
+  <div class="wrap">
+    <h2>Прайс 2026</h2>
+    <p class="lead">Цены в рублях за единицу. Для клиник с регулярными заказами — фиксированная прайс-матрица по договору.</p>
+    <div class="tabs" role="tablist" id="tabs" aria-label="Категории прайса"></div>
+    <table class="ptable"><tbody id="ptbody"></tbody></table>
+    <p class="pnote">Rush 24 ч — по дополнительному тарифу. Стоимость сложного кейса рассчитает менеджер.</p>
+  </div>
+</section>
+
+
+<style>
+.order{position:relative;padding:0 max(5vw,16px) clamp(64px,8vw,112px);background:var(--deep);overflow:hidden}
+.pfield{position:relative;height:clamp(380px,62vh,640px);margin:0 calc(-1*max(5vw,16px))}
+.pfield canvas{position:absolute;inset:0;width:100%;height:100%}
+.pfield::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(180deg,rgba(13,14,15,0),var(--deep));pointer-events:none}
+.order .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin-top:-40px;position:relative}
+.big2{font:300 clamp(34px,4.6vw,64px)/1.08 "Medeo Sans",Kreadon,sans-serif;letter-spacing:-.02em;color:#6b6c6d;margin:0;max-width:20ch;text-wrap:balance}
+.big2 em{font-style:normal;color:var(--light)}
+.order .side2{display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.cta2{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.order .hint{font-size:14px;color:var(--mid);text-align:right;max-width:340px}
+.order .hint b{color:var(--light);font-weight:500}
+@media(max-width:860px){.order .wrap{grid-template-columns:1fr;margin-top:-20px}.order .side2{align-items:flex-start}.cta2{justify-content:flex-start}.order .hint{text-align:left}}
+</style>
 <section class="band pass" id="passport">
   <div class="wrap">
     <div>
@@ -349,31 +374,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .ptable td{padding:17px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
 .ptable td:last-child{text-align:right;white-space:nowrap;color:var(--bone);font:500 19px "Medeo Sans",Kreadon,sans-serif;padding-left:24px}
 .pnote{margin-top:22px;font-size:14px;color:var(--mid)}
-</style>
-<section class="band" id="price">
-  <div class="wrap">
-    <h2>Прайс 2026</h2>
-    <p class="lead">Цены в рублях за единицу. Для клиник с регулярными заказами — фиксированная прайс-матрица по договору.</p>
-    <div class="tabs" role="tablist" id="tabs" aria-label="Категории прайса"></div>
-    <table class="ptable"><tbody id="ptbody"></tbody></table>
-    <p class="pnote">Rush 24 ч — по дополнительному тарифу. Стоимость сложного кейса рассчитает менеджер.</p>
-  </div>
-</section>
-
-
-<style>
-.order{position:relative;padding:0 max(5vw,16px) clamp(64px,8vw,112px);background:var(--deep);overflow:hidden}
-.pfield{position:relative;height:clamp(380px,62vh,640px);margin:0 calc(-1*max(5vw,16px))}
-.pfield canvas{position:absolute;inset:0;width:100%;height:100%}
-.pfield::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(180deg,rgba(13,14,15,0),var(--deep));pointer-events:none}
-.order .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin-top:-40px;position:relative}
-.big2{font:300 clamp(34px,4.6vw,64px)/1.08 "Medeo Sans",Kreadon,sans-serif;letter-spacing:-.02em;color:#6b6c6d;margin:0;max-width:20ch;text-wrap:balance}
-.big2 em{font-style:normal;color:var(--light)}
-.order .side2{display:flex;flex-direction:column;gap:12px;align-items:flex-end}
-.cta2{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
-.order .hint{font-size:14px;color:var(--mid);text-align:right;max-width:340px}
-.order .hint b{color:var(--light);font-weight:500}
-@media(max-width:860px){.order .wrap{grid-template-columns:1fr;margin-top:-20px}.order .side2{align-items:flex-start}.cta2{justify-content:flex-start}.order .hint{text-align:left}}
 </style>
 <section class="order" id="order">
   <div class="pfield" aria-hidden="true"><canvas id="pcv"></canvas></div>
@@ -471,7 +471,7 @@ const snav=document.getElementById("snav"),sring=document.getElementById("ring")
 const ic=i=>`<svg viewBox="0 0 40 40" aria-hidden="true">${icon[i]}</svg>`;
 snav.innerHTML=SVC.map(([i,t],k)=>`<button role="tab" aria-selected="${k===0}" aria-label="${t}" data-k="${k}">${ic(i)}<span>${t}</span></button>`).join("");
 sdots.innerHTML=SVC.map(()=>"<i></i>").join("");
-sring.innerHTML=SVC.map(([i,t,d,p],k)=>`<article class="rcard" data-k="${k}"><div class="num"><span>Услуга ${String(k+1).padStart(2,"0")} / ${String(N).padStart(2,"0")}</span><span>ALIF LAB</span></div><div class="ico">${ic(i)}</div><h3>${t}</h3><p>${d}</p><span class="price">от ${fmt(p)}</span><a class="btn" href="#order" tabindex="-1">Передать кейс</a></article>`).join("");
+sring.innerHTML=SVC.map(([i,t,d,p],k)=>`<article class="rcard" data-k="${k}"><div class="num"><span>${String(k+1).padStart(2,"0")} / ${String(N).padStart(2,"0")}</span><span>ALIF LAB</span></div><div class="ico">${ic(i)}</div><h3>${t}</h3><p>${d}</p><span class="price">от ${fmt(p)}</span><a class="btn" href="#order" tabindex="-1">Передать кейс</a></article>`).join("");
 const cards=[...sring.children];let pos=0,target=0,cur=-1,auto=true,dragging=false;
 const mod=(n,m)=>((n%m)+m)%m;
 function render(){const cw=cards[0].offsetWidth||330,mob=innerWidth<760;
@@ -705,20 +705,29 @@ function drawMill(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRe
 }
 
 /* контроль и упаковка: проверка коронки, паспорт, коробка */
+/* моляр-коронка: прямоугольное сечение, 4 бугра, фиссуры */
+function molar(L,c,W,D,Hh,col,al){const n=3.2,N=40,se=(a,r)=>{const ca=Math.cos(a),sa=Math.sin(a);return[c[0]+W/2*r*Math.sign(ca)*Math.pow(Math.abs(ca),2/n),c[2]+D/2*r*Math.sign(sa)*Math.pow(Math.abs(sa),2/n)]};
+  const prof=t=>.8+.32*Math.sin(Math.min(1,t/.78)*Math.PI/2)-(t>.78?.3*((t-.78)/.22)**1.6:0);
+  const cusp=(u,v)=>{let h=0;for(const[a,b]of[[-.42,-.4],[.42,-.4],[-.42,.42],[.42,.42]])h+=Math.exp(-((u-a)**2+(v-b)**2)/.07);return Hh*(.26*h-.08)};
+  for(let k=0;k<=6;k++){const t=k/6,r=prof(t),y=c[1]+t*Hh,p=[];for(let i=0;i<=N;i++){const[x,z]=se(i/N*TAU,r);p.push([x,y,z])}L.push({p,c:col,a:k===0||k===6?al:al*.5})}
+  for(let i=0;i<12;i++){const a=i/12*TAU,p=[];for(let k=0;k<=12;k++){const t=k/12,[x,z]=se(a,prof(t));p.push([x,c[1]+t*Hh,z])}L.push({p,c:col,a:al*.4})}
+  const top=c[1]+Hh,rT=prof(1);
+  for(const dir of[0,1])for(let j=-4;j<=4;j++){const v=j/4.6,p=[];for(let i=0;i<=24;i++){const u=-1+i/12;const uu=dir?v:u,vv=dir?u:v;if(Math.pow(Math.abs(uu),n)+Math.pow(Math.abs(vv),n)>1)continue;
+    p.push([c[0]+W/2*rT*uu,top+cusp(uu,vv),c[2]+D/2*rT*vv])}if(p.length>1)L.push({p,c:col,a:al*.8})}
+}
 const PACK=(()=>{const B=[];boxL(B,-.68,-.45,-.48,.68,0,.48,INK,.75);boxL(B,-.58,-.3,-.38,.58,0,.38,SIL,.25);
-  ring(B,0,0,0,.24,SIL,.35,30,1,.8);tooth(B,[0,-.03,0],1,0,.36,.32,.32,1,"m","#ffffff",.9,4,10);
+  ring(B,0,-.25,0,.32,SIL,.35,30,1,.85);molar(B,[0,-.27,0],.56,.5,.44,"#ffffff",.9);
   return{B,H:[]}})();
 function drawPack(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);const ta=asm(cv);
   const ry=.12*Math.sin(t*.3),bob=.04*Math.sin(t*.8);
-  const P0=cam(W,H,{x:.5,y:.45,S:Math.min(W*.36,H*.29),ry:-.45+ry,rx:-.5}),P=p=>P0([p[0],p[1]+bob,p[2]]);
+  const P0=cam(W,H,{x:.5,y:.45,S:Math.min(W*.36,H*.29),ry:-.45+ry,rx:-.62}),P=p=>P0([p[0],p[1]+bob,p[2]]);
   grid(ctx,P0,-1.0,5,.5);dots(ctx,PACK.B,P,ta,.025);
   // крышка на петле по задней кромке
-  const open=(Math.sin(t*.6)+1)/2*1.25,L=[];
+  const open=.85+(Math.sin(t*.6)+1)/2*.85,L=[];
   const lid=[[-.68,0,-.48],[.68,0,-.48],[.68,0,.48],[-.68,0,.48]].map(([x,y,z])=>{const dz=.48-z;return[x,dz*Math.sin(open),.48-dz*Math.cos(open)]});
   L.push({p:[...lid,lid[0]],c:INK,a:.75});const th=lid.map(p=>[p[0],p[1]+.06*Math.cos(open),p[2]+.06*Math.sin(open)]);L.push({p:[...th,th[0]],c:INK,a:.35});
   for(let i=0;i<4;i++)L.push({p:[lid[i],th[i]],c:INK,a:.35});
   dots(ctx,L,P,ta,.025,11000);
-  const f=P([0,-.24,-.48]);ctx.textAlign="center";label(ctx,"ALIF LAB",f[0],f[1]+4,"rgba(232,229,222,.75)",10);ctx.textAlign="left";
   // чек-лист контроля
   const items=["Файлы и оттиски","Посадка 0,05 мм","Цвет A2 Vita"],step=Math.floor((t*.5)%4);
   items.forEach((s,i)=>{const y=26+i*18,on=i<step;ctx.strokeStyle=on?"rgba(232,229,222,.9)":"rgba(232,229,222,.3)";ctx.strokeRect(W-150,y-9,10,10);
@@ -737,7 +746,7 @@ function drawDel(ctx,cv,t){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRec
   grid(ctx,P,0,6,.5);dots(ctx,DEL.L,P,ta,.04);
   ctx.setLineDash([3,5]);ctx.beginPath();DEL.route.forEach((p,i)=>{const q=P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.strokeStyle="rgba(232,229,222,.6)";ctx.stroke();ctx.setLineDash([]);
   const k=(t*.12)%1,c=along(DEL.route,k),B=[];boxL(B,c[0]-.16,0,c[2]-.12,c[0]+.16,.2,c[2]+.12,"#ffffff",.95);dots(ctx,B,P,ta,.025,9000);
-  const a=P([-1.7,1.6,-1.05]),b=P([1.65,1.9,1.1]);ctx.textAlign="center";label(ctx,"ALIF LAB",a[0],a[1]-8);label(ctx,"клиника",b[0],b[1]-8);ctx.textAlign="left";
+  const a=P([-1.7,1.6,-1.05]),b=P([1.65,1.9,1.1]);ctx.textAlign="center";label(ctx,"ALIF LAB",a[0],a[1]-8);label(ctx,"Клиника",b[0],b[1]-8);ctx.textAlign="left";
 }
 
 const cad=document.getElementById("cad"),mini=document.getElementById("mini"),mill=document.getElementById("mill"),pack=document.getElementById("pack"),deliv=document.getElementById("deliv");
