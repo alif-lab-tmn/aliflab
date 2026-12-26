@@ -931,5 +931,15 @@ requestAnimationFrame(frame);
 }
 @media(prefers-reduced-motion:reduce){.pcard2.swap .ptable,.pcard2.swap .pc-head{animation:none}}
 </style>
+<style>
+/* плавные стыки: каждый раздел сверху и снизу растворяется в общий фон */
+.reels,.svc,.qa,#price,.pass,.ct{position:relative;isolation:isolate}
+.reels::after,.svc::after,.qa::after,#price::after,.pass::after,.ct::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,var(--deep) 0,rgba(13,14,15,0) 14%,rgba(13,14,15,0) 86%,var(--deep) 100%)}
+/* прайс: заголовок и кнопки ближе к левому краю */
+#price .wrap{max-width:none}
+#price .pstage{justify-content:start;grid-template-columns:minmax(220px,300px) minmax(0,1100px);padding-left:max(2.5vw,16px);padding-right:max(2.5vw,16px)}
+@media(max-width:900px){#price .pstage{grid-template-columns:minmax(0,1fr);padding-left:14px;padding-right:14px}}
+</style>
 </body>
 </html>
