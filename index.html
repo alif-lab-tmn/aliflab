@@ -113,7 +113,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="hero" id="hero">
   <div class="stage has-video" id="stage">
     <!-- Ваше видео: положите файл hero.mp4 рядом с index.html — оно заменит анимацию -->
-    <video id="heroVideo" src="hero.mp4" poster="hero-poster.jpg" muted loop playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+    <img class="vposter" src="hero-poster.jpg" alt="" aria-hidden="true">
+    <video id="heroVideo" src="hero.mp4" muted loop playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
     <div class="vhud" id="vhud" aria-hidden="true">
       <svg class="vdim" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
         <g id="dimC" class="sc sc2">
@@ -1032,6 +1033,18 @@ requestAnimationFrame(frame);
 #heroVideo{pointer-events:none}
 /* телефон: блок «Передайте нам кейс» чуть ниже */
 @media(max-width:900px){.order .wrap{margin-top:56px!important}}
+</style>
+<script>
+/* видео показываем только когда оно реально играет — тогда на iPhone не видно системной кнопки «плей» */
+{const v=document.getElementById("heroVideo");if(v){const on=()=>{if(v.currentTime>.45)v.classList.add("on")};v.addEventListener("timeupdate",on);v.addEventListener("playing",()=>setTimeout(on,500))}}
+</script>
+<style>
+.stage .vposter{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:0}
+.hero .stage .vposter{object-position:58% 50%}
+@media(min-width:901px){.hero .stage .vposter{object-position:50% 50%}}
+#heroVideo{opacity:0;transition:opacity .5s ease}
+#heroVideo.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#heroVideo{opacity:1}}
 </style>
 </body>
 </html>
