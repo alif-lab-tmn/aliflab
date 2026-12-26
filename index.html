@@ -985,5 +985,34 @@ requestAnimationFrame(frame);
   .mcta{display:flex;flex-wrap:wrap;gap:10px;padding:22px 0 26px}
 }
 </style>
+<style>
+/* ===== цифры под первым экраном — стеклянные карточки, как в «Услугах» ===== */
+.facts{border:0!important;padding-top:clamp(20px,2.4vw,36px)!important;padding-bottom:clamp(20px,2.4vw,36px)!important}
+.facts .wrap{gap:14px;counter-reset:f}
+.fact,.fact+.fact,.fact:nth-child(3),.fact:nth-child(n+3){position:relative;counter-increment:f;border:1px solid rgba(255,255,255,.14)!important;border-radius:22px;padding:26px 26px 26px!important;
+  background:radial-gradient(120% 100% at 0% 0%,rgba(236,238,239,.10),rgba(0,0,0,0) 60%),linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  box-shadow:0 30px 60px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.10)}
+.fact::after{content:counter(f,decimal-leading-zero);position:absolute;right:22px;top:22px;font-size:12px;letter-spacing:.08em;color:var(--mid)}
+.fact b{color:var(--bone)}
+@media(max-width:900px){
+  .facts .wrap{gap:10px}
+  .fact,.fact+.fact,.fact:nth-child(3),.fact:nth-child(n+3){padding:18px 16px!important;border-radius:18px}
+  .fact::after{right:14px;top:14px;font-size:11px}
+  .mcta{padding:18px 0 6px}
+}
+</style>
+<style>
+/* ===== этапы «Как рождается конструкция» — скруглённые стеклянные карточки ===== */
+.reels .frame{border-radius:22px;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 40px 80px -50px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.10);isolation:isolate}
+.reels .frame canvas{border-radius:inherit}
+@media(max-width:900px){.reels .frame{border-radius:18px}}
+/* фон под цифрами без отдельной полосы */
+.facts{background:transparent!important}
+/* ===== все кнопки — скруглённые, как «Передать кейс» в услугах ===== */
+.btn{border-radius:999px;padding:0 30px;transition:background .3s,color .3s,border-color .3s,transform .3s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn.ghost:hover{background:var(--light);border-color:var(--light);color:var(--black)}
+</style>
 </body>
 </html>
