@@ -795,10 +795,10 @@ requestAnimationFrame(tick);
 /* ---------- плавное появление при прокрутке ---------- */
 {
 const reduceM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const sel=[".hero .txt>*","section h2",".lead",".fact",".swipe",".stage2",".badges",".who li",".pcard",".tabs",".ptable",".pnote",".big2",".side2",".ct dl>div"];
+const sel=[".hero .txt>*","section h2",".lead",".fact",".q",".swipe",".stage2",".badges",".who li",".pcard",".tabs",".ptable",".pnote",".big2",".side2",".ct dl>div"];
 const els=[...document.querySelectorAll(sel.join(","))].filter(e=>!e.closest(".vhud"));
 const groups=new Map();
-els.forEach(e=>{e.classList.add("rv");const p=e.parentElement,i=groups.get(p)||0;groups.set(p,i+1);e.style.setProperty("--d",Math.min(i*.08,.48)+"s")});
+els.forEach(e=>{e.classList.add("rv");const p=e.parentElement,i=groups.get(p)||0;groups.set(p,i+1);e.style.setProperty("--d",(e.classList.contains("q")?i*.18:Math.min(i*.08,.48))+"s")});
 if(reduceM||!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("shown"))}
 else{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("shown");io.unobserve(en.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});els.forEach(e=>io.observe(e))}
 }
@@ -1014,5 +1014,17 @@ requestAnimationFrame(frame);
 .btn.ghost{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .btn.ghost:hover{background:var(--light);border-color:var(--light);color:var(--black)}
 </style>
+<style>
+/* гарантии: карточки появляются плавно, одна за другой */
+.q.rv{opacity:0;transform:translateY(36px) scale(.97);transition:opacity 1s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s),translate .4s cubic-bezier(.2,.7,.2,1),border-color .4s}
+.q.rv.shown{opacity:1;transform:none}
+.q:hover,.q.rv.shown:hover{transform:none;translate:0 -4px}
+</style>
+<style>
+/* все «Листайте вправо» — одинаково, как в прайсе */
+.swipe,.swipe-s,.phint{gap:8px;align-items:center;justify-content:flex-end;font-size:13px!important;line-height:1.4;color:var(--mid)!important;letter-spacing:0}
+.swipe span,.phint span{display:inline-block;font-size:13px!important;color:var(--bone);animation:nudge 1.4s ease-in-out infinite}
+</style>
+<style>.order .hint{margin-top:16px}</style>
 </body>
 </html>
