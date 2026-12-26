@@ -324,9 +324,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="wrap">
     <h2>Прайс 2026</h2>
     <p class="lead">Цены в рублях за единицу. Для клиник с регулярными заказами — фиксированная прайс-матрица по договору.</p>
-    <div class="tabs" role="tablist" id="tabs" aria-label="Категории прайса"></div>
-    <table class="ptable"><tbody id="ptbody"></tbody></table>
-    <p class="pnote">Rush 24 ч — по дополнительному тарифу. Стоимость сложного кейса рассчитает менеджер.</p>
+    <div class="pstage">
+      <div class="floor" aria-hidden="true"></div>
+      <div class="tabs" role="tablist" id="tabs" aria-label="Категории прайса"></div>
+      <div class="pcard2">
+        <div class="pc-head"><span id="pcat">Модели</span><span id="pnum">01</span></div>
+        <table class="ptable"><tbody id="ptbody"></tbody></table>
+        <p class="pnote">Rush 24 ч — по дополнительному тарифу. Стоимость сложного кейса рассчитает менеджер.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -502,7 +508,9 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(a
 /* ---------- прайс ---------- */
 const tabs=document.getElementById("tabs"),tb=document.getElementById("ptbody");
 tabs.innerHTML=PRICE.map(([c],i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-i="${i}">${c}</button>`).join("");
-function show(i){[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));tb.innerHTML=PRICE[i][1].map(([n,p])=>`<tr><td>${n}</td><td>${fmt(p)}</td></tr>`).join("")}
+function show(i){[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));tb.innerHTML=PRICE[i][1].map(([n,p])=>`<tr><td>${n}</td><td>${fmt(p)}</td></tr>`).join("");
+  const pc=document.getElementById("pcat"),pn=document.getElementById("pnum");if(pc)pc.textContent=PRICE[i][0];if(pn)pn.textContent=String(i+1).padStart(2,"0")+" / "+String(PRICE.length).padStart(2,"0");
+  const card=document.querySelector(".pcard2");if(card){card.classList.remove("swap");void card.offsetWidth;card.classList.add("swap")}}
 tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)show(+b.dataset.i)});
 tabs.addEventListener("keydown",e=>{const cur=[...tabs.children].findIndex(b=>b.getAttribute("aria-selected")==="true");let n=cur;if(e.key==="ArrowRight")n=Math.min(cur+1,PRICE.length-1);else if(e.key==="ArrowLeft")n=Math.max(cur-1,0);else return;e.preventDefault();show(n);tabs.children[n].focus();tabs.children[n].scrollIntoView({block:"nearest",inline:"nearest"})});
 show(0);
@@ -889,6 +897,39 @@ requestAnimationFrame(frame);
   .svc{background:radial-gradient(90% 30% at 100% 20%,rgba(var(--glow),.12),rgba(0,0,0,0) 72%),var(--deep)}
   .qa,.pass{background-size:auto}
 }
+</style>
+<style>
+/* ===== прайс в стиле блока «Услуги»: стеклянная сцена, табы-плашки, стеклянная карточка ===== */
+.pstage{position:relative;margin-top:44px;width:calc(100vw - 2*max(2.5vw,16px));margin-left:calc(50% - 50vw + max(2.5vw,16px));border:1px solid var(--line);border-radius:24px;
+  background:radial-gradient(60% 70% at 50% -10%,rgba(216,205,182,.12),rgba(216,205,182,0) 70%),linear-gradient(180deg,#121212,#0b0c0d);overflow:hidden;
+  display:grid;grid-template-columns:minmax(220px,300px) minmax(0,880px);justify-content:center;align-items:start;gap:clamp(24px,3.5vw,56px);padding:clamp(36px,4.5vw,72px) clamp(24px,4vw,64px) clamp(48px,6vw,96px)}
+.pstage::before{content:"";position:absolute;left:50%;top:-30%;width:90%;height:110%;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 40%,rgba(236,228,210,.10),rgba(236,228,210,.04) 45%,rgba(236,228,210,0) 75%);pointer-events:none}
+.pstage .floor{height:40%}
+.pstage .tabs{position:relative;z-index:2;flex-direction:column;margin:0;padding:0;overflow:visible;gap:8px}
+.pstage .tab{min-height:48px;padding:0 18px;text-align:left;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--light);transition:background .3s,border-color .3s,color .3s}
+.pstage .tab:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.24)}
+.pstage .tab[aria-selected=true]{background:var(--bone);border-color:var(--bone);color:var(--boneink)}
+.pcard2{position:relative;z-index:2;border-radius:22px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 50px 90px -50px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.12);padding:clamp(24px,3vw,40px) clamp(22px,3vw,44px)}
+.pc-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.12)}
+#pcat{font:500 clamp(24px,2.4vw,32px)/1.15 "Medeo Sans",Kreadon,sans-serif;color:var(--bone)}
+#pnum{font-size:13px;color:var(--mid);letter-spacing:.08em;white-space:nowrap}
+.pcard2 .ptable{margin-top:6px}
+.pcard2 .ptable td{border-bottom-color:rgba(255,255,255,.09)}
+.pcard2 .ptable tr:last-child td{border-bottom:0}
+.pcard2 .pnote{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.pcard2.swap .ptable,.pcard2.swap .pc-head{animation:pswap .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes pswap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){
+  .pstage{grid-template-columns:minmax(0,1fr);padding:18px 14px 28px;border-radius:20px;gap:16px}
+  .pstage .tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}
+  .pstage .tabs::-webkit-scrollbar{display:none}
+  .pstage .tab{flex:none;min-height:42px;padding:0 14px;font-size:14px}
+  .pcard2{padding:20px 16px}
+  .pcard2 .ptable td{padding:14px 0;font-size:15px}
+  .pcard2 .ptable td:last-child{font-size:17px;padding-left:14px}
+}
+@media(prefers-reduced-motion:reduce){.pcard2.swap .ptable,.pcard2.swap .pc-head{animation:none}}
 </style>
 </body>
 </html>
